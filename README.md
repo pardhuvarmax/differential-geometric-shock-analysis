@@ -3,12 +3,12 @@
 
 Computed shocks are judged by where they stand, seldom by their shape. Yet the curvature of a bow shock sets the vorticity and the entropy layer behind it. If a captured shock has the wrong curvature, which part of the method is to blame: the reconstruction, the flux, the grid, or the way the curvature was measured?
 
-This repository holds a two-dimensional finite-volume solver in which **reconstruction and flux change independently**, a way to turn a captured shock into a curve and measure it, pilot runs against exact and shock-fitted shapes, and a 72-page research proposal.
+This repository holds a two-dimensional finite-volume solver in which **reconstruction and flux change independently**, a way to turn a captured shock into a curve and measure it, runs against exact and shock-fitted shapes, and a 72-page research proposal.
 
 ![Density behind the bow shock for three schemes.](figures/fields.png)
 *Mach 6 cylinder, 48 x 240 cells. Dashed: the shock-fitted bow shock. HLLC leaves streaks behind the shock, HLLE does not.*
 
-**Status:** pilot study for a proposal. One code, inviscid flow, two shapes. Read [Known limitations](#known-limitations) before using a number. It continues [hypersonic-shock-geometry](https://github.com/pardhuvarmax/hypersonic-shock-geometry), whose release `v1.0-pilot` is the starting point.
+**Status:** active research, stage 1 of the programme in the proposal: the measurement method, straight shocks and bow shocks. See the [roadmap](#roadmap) for what is done and what is open, and [Known limitations](#known-limitations) before using a number. The pilot was [hypersonic-shock-geometry](https://github.com/pardhuvarmax/hypersonic-shock-geometry), release `v1.0-pilot`.
 
 ## Main findings
 
@@ -21,6 +21,7 @@ This repository holds a two-dimensional finite-volume solver in which **reconstr
 7. **TENO is fragile here.** It never reached a steady state, and with HLLC it failed at Mach 10 and 20.
 
 ## Contents
+- [Roadmap](#roadmap)
 - [The question](#the-question)
 - [Quick start](#quick-start)
 - [Repository layout](#repository-layout)
@@ -34,6 +35,24 @@ This repository holds a two-dimensional finite-volume solver in which **reconstr
 - [Lessons and dead ends](#lessons-and-dead-ends)
 - [Next steps](#next-steps)
 - [Citation and licence](#citation-and-licence)
+
+## Roadmap
+
+The test cases of the proposal, in its order:
+
+| Test | Purpose | Status |
+|---|---|---|
+| T1 shock tubes | Riemann solvers and reconstruction | Sod done; Lax and 123 open |
+| T2 isentropic vortex | order of accuracy | done |
+| T3 rotated shock tube | grid orientation and a plane shock | open |
+| T4 two-dimensional Riemann problems | contacts, slip lines, interactions | open |
+| T5 oblique shock on a ramp | straight-shock geometry, staircase | one Mach number and one angle done; Mach 2 to 10 open |
+| T6 cylinder, Mach 4 to 20 | bow-shock geometry, carbuncle | Mach 4, 6, 10 and 20 done, mostly on two grids; Mach 8 and 15 and the finest grid open |
+| T7 double Mach reflection | triple point, Mach stem | open |
+| T8 shock-vortex interaction | curvature made by a vortex | open |
+| T9 viscous cylinder | extension | open |
+
+Across the cases, still open: the curvature-based carbuncle index, the check of curved-shock theory, and the comparison of Riemannian field descriptors with ordinary sensors.
 
 ## The question
 
