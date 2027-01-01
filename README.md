@@ -18,7 +18,8 @@ This repository holds a two-dimensional finite-volume solver in which **reconstr
 4. **The flux matters more than the order.** Within 45° of the nose on 48 x 240 cells, the curvature error with HLLC is 1.7 to 3 times that with HLLE, for both reconstructions and both locators. Its stand-off error is 3 to 6 times larger.
 5. **Grid alignment matters most of all.** For a straight shock and HLLE, a grid parallel to it removes at least 96% of the false curvature. Going from MUSCL to TENO on square cells removes between none and 43%. TENO with HLLC is the exception: on the finest grid alignment removes only half.
 6. **The ripple of an oblique shock has a fixed length:** exactly two grid-line crossings, for both reconstructions and both grids tested.
-7. **TENO is fragile here.** It never reached a steady state, and with HLLC it failed at Mach 10 and 20.
+7. **HLLC wrinkles a shock that lies along the grid, and a small turn stops it.** A plane Mach 6 shock with 0.1% noise ahead of it grows ripples of 0.2 to 2.8 cells. Turned by 8° it keeps its ripple below 0.05 cells. HLLE never wrinkles. Order decides only how high the ripple gets: first order is worst, MUSCL least bad.
+8. **TENO needs care here.** It never reached a steady state for the ramp or the cylinder, and without a positivity repair it breaks down near vacuum and, with HLLC, at Mach 10 and 20.
 
 ## Contents
 - [Roadmap](#roadmap)
@@ -27,6 +28,7 @@ This repository holds a two-dimensional finite-volume solver in which **reconstr
 - [Repository layout](#repository-layout)
 - [The solver](#the-solver)
 - [Measuring a captured shock](#measuring-a-captured-shock)
+- [Plane shock at an angle to the grid](#plane-shock-at-an-angle-to-the-grid)
 - [Oblique shock on a ramp](#oblique-shock-on-a-ramp)
 - [Bow shock of a cylinder](#bow-shock-of-a-cylinder)
 - [Verification](#verification)
@@ -42,9 +44,9 @@ The test cases of the proposal, in its order:
 
 | Test | Purpose | Status |
 |---|---|---|
-| T1 shock tubes | Riemann solvers and reconstruction | Sod done; Lax and 123 open |
-| T2 isentropic vortex | order of accuracy | done |
-| T3 rotated shock tube | grid orientation and a plane shock | open |
+| T1 shock tubes | Riemann solvers and reconstruction | done: Sod, Lax and the 123 problem |
+| T2 isentropic vortex | order of accuracy | done, to 160 x 160 cells |
+| T3 rotated shock tube | grid orientation and a plane shock | done: Sod and a Mach 6 shock at five angles, and the growth of small disturbances |
 | T4 two-dimensional Riemann problems | contacts, slip lines, interactions | open |
 | T5 oblique shock on a ramp | straight-shock geometry, staircase | one Mach number and one angle done; Mach 2 to 10 open |
 | T6 cylinder, Mach 4 to 20 | bow-shock geometry, carbuncle | Mach 4, 6, 10 and 20 done, mostly on two grids; Mach 8 and 15 and the finest grid open |
@@ -99,14 +101,15 @@ All options are listed at the top of `src/dgsa.cpp`.
 | Path | Contents |
 |---|---|
 | `src/dgsa.cpp` | The solver, one file. |
-| `cases/cases.txt` | All 134 runs, one line each. |
+| `cases/cases.txt` | All 407 runs, one line each. |
 | `scripts/run_cases.py` | Runs a case, a group or everything, and can compare with the stored fields. |
 | `python/shock.py` | The geometry: three shock locators, smoothing, curvature. |
 | `python/shockfit.py` | Shock-fitted solver for the cylinder, from the bow-shock repository. |
 | `python/reference.py` | Exact oblique-shock relations and the stored shock-fitted flows. |
 | `python/locators.py` | Test of the locators on the exact flow. |
-| `python/wedge.py`, `cylinder.py` | Analysis and figures of each case. |
-| `python/verification.py` | Shock tube and isentropic vortex. |
+| `python/rotated.py`, `wedge.py`, `cylinder.py` | Analysis and figures of each case. |
+| `python/riemann.py` | Exact Riemann solver. |
+| `python/verification.py` | Riemann problems and isentropic vortex. |
 | `python/fields.py`, `style.py` | Reader for solver output, plot style. |
 | `data/fields/` | Final field of every run, and density snapshots of the unsteady ones, xz-compressed. |
 | `data/reference/` | Shock-fitted flows at Mach 4, 6, 10 and 20; curvature for 15 Mach numbers. |
@@ -124,7 +127,7 @@ All options are listed at the top of `src/dgsa.cpp`.
 | Reconstruction | first order; MUSCL in primitive variables with minmod, van Leer or van Albada; WENO5-JS, WENO5-Z and TENO5 in local characteristic variables |
 | Flux | HLLC or HLLE, one flux per face |
 | Time | third-order strong-stability-preserving Runge-Kutta, Courant number 0.5, local time steps for the steady cases |
-| Robustness | a face falls back to first order if a reconstructed density or pressure is not positive; every fallback is counted |
+| Robustness | a face falls back to first order if a reconstructed density or pressure is not positive; every fallback is counted. A cell that a step would still leave with a negative density or pressure gets first-order HLLE fluxes instead; such repairs are counted too |
 | Cylinder | front half only, 90°, symmetric about the axis, with supersonic outflow. The wake, which kept several pilot runs from converging, is left out |
 
 Reconstruction and HLLC come from [shock-interactions](https://github.com/pardhuvarmax/shock-interactions). The cylinder grid is that of the [hypersonic-shock-geometry](https://github.com/pardhuvarmax/hypersonic-shock-geometry) repository, so 48 x 240 cells here match its 96 x 240.
@@ -161,6 +164,53 @@ The points are then smoothed by a spline with smoothing length ℓ and different
 The same holds at Mach 4, 10 and 20 and on the coarser grid ([table](data/tables/locators.txt)).
 
 **In captured flows the gain is smaller.** Over eight grid positions the scatter falls from 0.016 to 0.005 with MUSCL and HLLE, so what is left belongs to the scheme. Behind HLLC's noisy shocks the fit has to extrapolate through oscillations, and there the equal-area curve is *rougher* than the midpoint one. Statements about HLLC below hold for both locators.
+
+## Plane shock at an angle to the grid
+
+A Mach 6 shock runs into gas at rest on square cells. The front is turned by 0, 8.1, 18.4, 26.6 or 45° against the grid lines. The flow repeats itself along the front, so the domain needs no walls and no inflow there, and the front should stay a straight line in a known place.
+
+### Undisturbed gas
+
+Lead over the exact position / ripple along the front, both in cells, at 100 cells per unit length with HLLC:
+
+| Angle | first order | MUSCL | WENO5-Z | TENO5 |
+|---|---|---|---|---|
+| 0° | 1.77 / 0 | 0.62 / 0 | 0.40 / 0 | 0.36 / 0 |
+| 8.1° | 1.71 / 0.040 | 0.61 / 0.004 | 0.38 / 0.007 | 0.34 / 0.009 |
+| 18.4° | 1.55 / 0.034 | 0.55 / 0.004 | 0.35 / 0.007 | 0.31 / 0.007 |
+| 26.6° | 1.40 / 0.027 | 0.50 / 0.004 | 0.32 / 0.005 | 0.27 / 0.006 |
+| 45° | 1.27 / 0 | 0.41 / 0 | 0.26 / 0 | 0.22 / 0 |
+
+![Lead and ripple against the angle.](figures/rotated.png)
+*Lead (left) and ripple (right) against the angle between shock and grid, HLLC.*
+
+- **The speed is right at every angle.** The lead is made in the first steps, while the sharp start spreads over the grid. In cells it stays about the same on all three grids, so it vanishes with the cell size.
+- **Here order does help.** TENO leads by 0.5 to 0.6 times as much as MUSCL.
+- **The ripple is a hundredth of a cell or less** for every scheme above first order, on 100 cells and finer. HLLC and HLLE agree closely.
+- **Sod's problem gives the same answer.** Its error per unit length of the front is *smaller* on a turned grid, by 18% (MUSCL) and 22% (TENO) at 45° on 200 cells ([table](data/tables/rotated.txt)).
+
+### Disturbed gas: when the shock wrinkles
+
+The gas ahead now carries random density disturbances of 0.1%, and the shock crosses 850 cells of it. This is the setting of odd-even decoupling, the plane-shock relative of the carbuncle.
+
+![Growth of the ripple.](figures/oddeven.png)
+*Ripple of the front against the distance travelled. Left: shock along the grid lines. Right: turned by 8.1°.*
+
+| Largest ripple, cells | first order | MUSCL | WENO5-Z | TENO5 |
+|---|---|---|---|---|
+| 0°, HLLC | **2.8** | **0.19** | **0.25** | **0.34** |
+| 0°, HLLE | 0.0001 | 0.0002 | 0.0002 | 0.002 |
+| 8.1°, HLLC | 0.05 | 0.004 | 0.01 | 0.01 |
+| 45°, HLLC | 0.0003 | 0.0004 | 0.002 | 0.01 |
+
+![Density behind the shock after 850 cells.](figures/oddeven_fields.png)
+*Density after 850 cells, shock along the grid. HLLC leaves alternating rows with TENO and bends the whole front at first order. HLLE keeps the shock flat.*
+
+- **Only the combination is unstable:** HLLC *and* a shock along the grid lines. Changing either one removes the growth.
+- **Noise is only the trigger.** With disturbances of 0.001%, or none but rounding errors, the ripple still appears, only later. MUSCL reaches the same height in both cases, TENO with the weak disturbances; first order was still growing at the end of the run.
+- **The wrinkled shock also runs ahead,** by 15 cells at first order and 6 with TENO, against 0.3 to 1.7 for the flat ones.
+- **Ripple is a usable measure of the instability.** It separates the two fluxes by a factor of 100 or more and grows over four decades. That is a first step to the carbuncle index of the proposal.
+- **This does not contradict the ramp,** where a parallel grid is best. That shock is attached and weak in its normal direction (normal Mach number 2.8), and for TENO with HLLC the advantage was already fading.
 
 ## Oblique shock on a ramp
 
@@ -242,10 +292,10 @@ With HLLE the front error falls by more than half from 48 to 96 cells. With HLLC
 |---|---|---|---|---|---|---|
 | 4 | 0.3877 | 0.3276 | 0.3746 | 0.3695 | 0.3628 | 0.3531 |
 | 6 | 0.4429 | 0.4212 | 0.4303 | 0.4321 | 0.4125 | 0.4061 |
-| 10 | 0.4740 | 0.5103 | 0.4625 | 0.4723 | 0.4417 | failed |
-| 20 | 0.4878 | 0.5920 | 0.4802 | 0.4877 | 0.4723 | failed |
+| 10 | 0.4740 | 0.5103 | 0.4625 | 0.4723 | 0.4417 | 0.5574 |
+| 20 | 0.4878 | 0.5920 | 0.4802 | 0.4877 | 0.4723 | 0.4529 |
 
-The captured shocks follow the shock-fitted curve, not Billig's correlation, which is 16% low at Mach 4 and 21% high at Mach 20.
+With HLLE the captured shocks follow the shock-fitted curve, not Billig's correlation, which is 16% low at Mach 4 and 21% high at Mach 20. TENO with HLLC is 18% off at Mach 10, and both its high-Mach runs needed the positivity repair, in three cell updates each.
 
 ### Limiter and first order
 
@@ -255,26 +305,53 @@ Changing the MUSCL limiter moves the nose curvature by 2.5% with HLLE, less than
 
 | Test | Result |
 |---|---|
-| Sod's shock tube, L1 density error, 200 to 400 cells | order 0.85 to 0.95, as expected with a shock |
-| Isentropic vortex, 20 to 80 cells | order 2.3 (MUSCL), 2.8 (WENO5-Z), 3.1 (TENO5) on the finest pair; one flux per face limits it to 2 in the end |
-| Vortex errors of WENO5-Z and TENO5 | equal to those of the shock-interactions solver |
+| Riemann problems of Sod, Lax and 123, L1 density error, 100 to 800 cells | see below; all schemes converge to the exact solution |
+| Isentropic vortex, 80 to 160 cells | order 2.4 (MUSCL), 2.0 (WENO5-Z), 2.1 (TENO5); one flux per face limits it to 2 |
+| Vortex errors of WENO5-Z and TENO5 | within 0.5% of those of the shock-interactions solver |
 | Ramp pressure | within 0.5% of the exact value |
 | Stand-off at Mach 6, MUSCL with HLLE | 0.4475, against 0.4474 from the separate C solver of the bow-shock repository |
 | Shock-fitted reference | agrees with a second, independent spectral solver to 3 x 10⁻⁴ at Mach 4 and 6 |
 | Curvature of an exact circle; equal-area position of an exact jump | recovered to 10⁻³ and to rounding |
+
+![Three Riemann problems.](figures/riemann.png)
+*Density of the three Riemann problems on 100 cells, HLLC.*
+
+L1 density error on 800 cells, and the mean order from 100 to 800 cells, with HLLC:
+
+| | Sod | order | Lax | order | 123 | order |
+|---|---|---|---|---|---|---|
+| first order | 5.3e-3 | 0.66 | 1.6e-2 | 0.61 | 1.4e-2 | 0.53 |
+| MUSCL | 1.0e-3 | 0.86 | 4.3e-3 | 0.81 | 1.6e-3 | 0.84 |
+| WENO5-Z | 6.7e-4 | 0.96 | 2.4e-3 | 0.89 | 1.7e-3 | 0.82 |
+| TENO5 | 6.2e-4 | 0.94 | 2.1e-3 | 0.90 | 1.3e-3 | 0.87 |
+
+Orders below one are expected: a contact is smeared over ever more cells. HLLE is worse than HLLC by at most 15%. In the 123 problem two rarefactions leave a near vacuum (p = 0.0019). WENO5-Z and TENO5 survive it only with the positivity repair.
+
+Isentropic vortex, L1 density error:
+
+| Cells | first order | MUSCL | WENO5-Z | TENO5 |
+|---|---|---|---|---|
+| 20² | 2.60e-2 | 1.93e-2 | 5.30e-3 | 3.17e-3 |
+| 40² | 2.41e-2 | 7.99e-3 | 4.31e-4 | 4.45e-4 |
+| 80² | 2.02e-2 | 1.65e-3 | 6.42e-5 | 5.36e-5 |
+| 160² | 1.52e-2 | 3.17e-4 | 1.66e-5 | 1.25e-5 |
+
+At first order the vortex is mostly smeared away on all four grids, so that column has not begun to converge at its design order.
 
 ## Reproducing the results
 
 ```bash
 python3 scripts/run_cases.py --list
 python3 scripts/run_cases.py --group wedge --jobs 2 --check
-python3 scripts/run_cases.py --all --jobs 2 --check        # everything, about four core-hours
+python3 scripts/run_cases.py --all --jobs 2 --check        # everything, about five core-hours
 python3 python/cylinder.py                                 # figures and table of one case
 ```
 
 | Group | Runs | Purpose |
 |---|---|---|
-| `sod`, `vortex` | 18 | verification |
+| `riemann`, `sod`, `vortex` | 121 | verification (T1, T2) |
+| `rotated`, `rotsod` | 140 | plane shock and Sod's problem at five angles (T3) |
+| `oddeven` | 30 | growth of small disturbances (T3) |
 | `wedge` | 24 | straight shock, two grids, three resolutions |
 | `cyl` | 16 | four reconstructions, two fluxes, two grids |
 | `limiter` | 4 | MUSCL with minmod and van Leer |
@@ -284,7 +361,6 @@ python3 python/cylinder.py                                 # figures and table o
 
 - New output goes to `data/rerun/`. Stored fields are never overwritten.
 - Identical bytes need the flags of the `Makefile` and a similar compiler and processor.
-- Two runs are expected to fail, `cyl_teno_hllc_48_M10` and `cyl_teno_hllc_48_M20`. They have logs but no fields.
 - Details are in [docs/reproducibility.md](docs/reproducibility.md).
 
 ## Known limitations
@@ -295,6 +371,7 @@ python3 python/cylinder.py                                 # figures and table o
 - **The mirrored wall is a simple one.** It treats the curved wall to second order at best. This is the same for every scheme and could hide an advantage of TENO near the body.
 - **The equal-area locator needs clean cells behind the shock**, nine of them. It is the better choice for smooth post-shock flow and the worse one behind strong oscillations.
 - **Smoothing.** Nose values use ℓ = 0.4 R. At 0.2 R the scatter is three to ten times larger.
+- **The disturbance tests use one seed, one Mach number and one channel width** of 24 cells (28 at 8.1°). Ripples longer than that cannot form.
 - **Inviscid, two-dimensional, γ = 1.4, one cylinder, one ramp angle.**
 
 ## Lessons and dead ends
@@ -304,14 +381,16 @@ python3 python/cylinder.py                                 # figures and table o
 3. **The better locator is not better everywhere.** Behind HLLC it turns oscillations into ripple, which is why both are reported.
 4. **The last cells at an outflow are not part of the shock.** They produced a spike several times the ripple in the first ramp plots and are now left out.
 5. **Removing the wake did not make HLLC converge.** The wake was not the cause.
+6. **A solver can fail silently.** The first 123 runs with TENO ended in NaN and reported success. The solver now checks its final field, and the repair that fixed them also rescued the two failed cylinder runs.
 
 ## Next steps
 
 1. Find the cause of the nose deficit: run first-order, HLLE and exact Riemann fluxes on a grid whose lines follow the shock-fitted front.
 2. Explain the two-crossing wavelength of the staircase, with other ramp angles.
-3. A curvature-based carbuncle index, and the check of curved-shock theory: does the measured curvature predict the vorticity behind the shock?
-4. Hybrid fluxes, HLLC away from shocks and HLLE at them, and a cross-check with a second code.
-5. Double Mach reflection and shock-vortex interaction, where the shock has corners or moves.
+3. T4, the two-dimensional Riemann problems, then the rest of the ramp and cylinder matrix.
+4. A curvature-based carbuncle index, built on the ripple measure above, and the check of curved-shock theory: does the measured curvature predict the vorticity behind the shock?
+5. Hybrid fluxes, HLLC away from shocks and HLLE at them, and a cross-check with a second code.
+6. Double Mach reflection and shock-vortex interaction, where the shock has corners or moves.
 
 The full plan is in the [proposal](proposal/Differential_Geometric_Shock_Analysis_Research_Proposal.pdf). It was written before these runs and uses Billig's correlation as a rough reference; the shock-fitted flow has since replaced it.
 
@@ -327,6 +406,7 @@ Main sources:
 - K. Kitamura, P. Roe and F. Ismail, *Evaluation of Euler fluxes for hypersonic flow computations*, AIAA J. 47, 2009. The grid-shift protocol.
 - E. F. Toro, M. Spruce and W. Speares, *Restoration of the contact surface in the HLL-Riemann solver*, Shock Waves 4, 1994. HLLC.
 - B. Einfeldt, *On Godunov-type methods for gas dynamics*, SIAM J. Numer. Anal. 25, 1988. HLLE.
+- J. J. Quirk, *A contribution to the great Riemann solver debate*, Int. J. Numer. Methods Fluids 18, 1994. Odd-even decoupling.
 - L. Fu, X. Y. Hu and N. A. Adams, *A family of high-order targeted ENO schemes for compressible-fluid simulations*, J. Comput. Phys. 305, 2016. TENO.
 
 The full reference list is in the proposal.
