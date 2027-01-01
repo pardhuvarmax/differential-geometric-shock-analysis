@@ -1,0 +1,2 @@
+shock angle 28.255137 to the ramp 8.255137, density ratio 3.704285, pressure ratio 9.245797
+wedge_cart_muscl_hlle_400 it=2534 residual=9.810e-08 fallbacks=0 snapshots=0 cells=40000 Mcellstage/s=8.28

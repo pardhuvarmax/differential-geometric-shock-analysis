@@ -1,0 +1,1 @@
+cyl_muscl_hlle_48_minmod it=14923 residual=9.979e-07 fallbacks=0 snapshots=0 cells=11520 Mcellstage/s=6.03

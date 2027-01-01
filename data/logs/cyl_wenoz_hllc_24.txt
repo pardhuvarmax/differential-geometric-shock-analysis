@@ -1,0 +1,1 @@
+cyl_wenoz_hllc_24 it=12000 residual=4.310e-01 fallbacks=633 snapshots=10 cells=2880 Mcellstage/s=3.50

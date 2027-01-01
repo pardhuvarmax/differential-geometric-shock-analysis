@@ -1,0 +1,1 @@
+cyl_teno_hllc_24_d1 it=12000 residual=1.260e+00 fallbacks=2264 snapshots=10 cells=2880 Mcellstage/s=2.89

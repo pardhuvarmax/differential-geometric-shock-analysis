@@ -1,0 +1,1 @@
+cyl_muscl_hlle_48_vanleer it=20000 residual=4.524e-01 fallbacks=0 snapshots=10 cells=11520 Mcellstage/s=6.47

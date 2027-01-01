@@ -1,0 +1,1 @@
+cyl_muscl_hllc_24 it=12000 residual=1.102e-01 fallbacks=0 snapshots=10 cells=2880 Mcellstage/s=5.01

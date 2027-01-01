@@ -1,0 +1,2 @@
+shock angle 28.255137 to the ramp 8.255137, density ratio 3.704285, pressure ratio 9.245797
+wedge_rays_teno_hllc_100 it=4000 residual=4.081e-01 fallbacks=0 snapshots=10 cells=2500 Mcellstage/s=2.57

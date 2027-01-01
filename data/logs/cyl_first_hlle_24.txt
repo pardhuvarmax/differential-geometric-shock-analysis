@@ -1,0 +1,1 @@
+cyl_first_hlle_24 it=9059 residual=9.989e-07 fallbacks=0 snapshots=0 cells=2880 Mcellstage/s=11.97
