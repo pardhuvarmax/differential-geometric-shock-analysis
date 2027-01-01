@@ -1,0 +1,135 @@
+# name | group | arguments of bin/dgsa
+sod_muscl_100 | sod | case=sod rec=1 flux=0 n=100
+sod_muscl_200 | sod | case=sod rec=1 flux=0 n=200
+sod_muscl_400 | sod | case=sod rec=1 flux=0 n=400
+sod_wenoz_100 | sod | case=sod rec=3 flux=0 n=100
+sod_wenoz_200 | sod | case=sod rec=3 flux=0 n=200
+sod_wenoz_400 | sod | case=sod rec=3 flux=0 n=400
+sod_teno_100 | sod | case=sod rec=4 flux=0 n=100
+sod_teno_200 | sod | case=sod rec=4 flux=0 n=200
+sod_teno_400 | sod | case=sod rec=4 flux=0 n=400
+vortex_muscl_20 | vortex | case=vortex rec=1 n=20
+vortex_muscl_40 | vortex | case=vortex rec=1 n=40
+vortex_muscl_80 | vortex | case=vortex rec=1 n=80
+vortex_wenoz_20 | vortex | case=vortex rec=3 n=20
+vortex_wenoz_40 | vortex | case=vortex rec=3 n=40
+vortex_wenoz_80 | vortex | case=vortex rec=3 n=80
+vortex_teno_20 | vortex | case=vortex rec=4 n=20
+vortex_teno_40 | vortex | case=vortex rec=4 n=40
+vortex_teno_80 | vortex | case=vortex rec=4 n=80
+wedge_cart_muscl_hlle_100 | wedge | case=wedge grid=0 rec=1 flux=1 n=100 it=4000 ds=200 tol=1e-7
+wedge_cart_muscl_hlle_200 | wedge | case=wedge grid=0 rec=1 flux=1 n=200 it=5000 ds=200 tol=1e-7
+wedge_cart_muscl_hlle_400 | wedge | case=wedge grid=0 rec=1 flux=1 n=400 it=6000 ds=200 tol=1e-7
+wedge_cart_muscl_hllc_100 | wedge | case=wedge grid=0 rec=1 flux=0 n=100 it=4000 ds=200 tol=1e-7
+wedge_cart_muscl_hllc_200 | wedge | case=wedge grid=0 rec=1 flux=0 n=200 it=5000 ds=200 tol=1e-7
+wedge_cart_muscl_hllc_400 | wedge | case=wedge grid=0 rec=1 flux=0 n=400 it=6000 ds=200 tol=1e-7
+wedge_cart_teno_hlle_100 | wedge | case=wedge grid=0 rec=4 flux=1 n=100 it=4000 ds=200 tol=1e-7
+wedge_cart_teno_hlle_200 | wedge | case=wedge grid=0 rec=4 flux=1 n=200 it=5000 ds=200 tol=1e-7
+wedge_cart_teno_hlle_400 | wedge | case=wedge grid=0 rec=4 flux=1 n=400 it=6000 ds=200 tol=1e-7
+wedge_cart_teno_hllc_100 | wedge | case=wedge grid=0 rec=4 flux=0 n=100 it=4000 ds=200 tol=1e-7
+wedge_cart_teno_hllc_200 | wedge | case=wedge grid=0 rec=4 flux=0 n=200 it=5000 ds=200 tol=1e-7
+wedge_cart_teno_hllc_400 | wedge | case=wedge grid=0 rec=4 flux=0 n=400 it=6000 ds=200 tol=1e-7
+wedge_rays_muscl_hlle_100 | wedge | case=wedge grid=1 off=0.5 rec=1 flux=1 n=100 it=4000 ds=200 tol=1e-7
+wedge_rays_muscl_hlle_200 | wedge | case=wedge grid=1 off=0.5 rec=1 flux=1 n=200 it=5000 ds=200 tol=1e-7
+wedge_rays_muscl_hlle_400 | wedge | case=wedge grid=1 off=0.5 rec=1 flux=1 n=400 it=6000 ds=200 tol=1e-7
+wedge_rays_muscl_hllc_100 | wedge | case=wedge grid=1 off=0.5 rec=1 flux=0 n=100 it=4000 ds=200 tol=1e-7
+wedge_rays_muscl_hllc_200 | wedge | case=wedge grid=1 off=0.5 rec=1 flux=0 n=200 it=5000 ds=200 tol=1e-7
+wedge_rays_muscl_hllc_400 | wedge | case=wedge grid=1 off=0.5 rec=1 flux=0 n=400 it=6000 ds=200 tol=1e-7
+wedge_rays_teno_hlle_100 | wedge | case=wedge grid=1 off=0.5 rec=4 flux=1 n=100 it=4000 ds=200 tol=1e-7
+wedge_rays_teno_hlle_200 | wedge | case=wedge grid=1 off=0.5 rec=4 flux=1 n=200 it=5000 ds=200 tol=1e-7
+wedge_rays_teno_hlle_400 | wedge | case=wedge grid=1 off=0.5 rec=4 flux=1 n=400 it=6000 ds=200 tol=1e-7
+wedge_rays_teno_hllc_100 | wedge | case=wedge grid=1 off=0.5 rec=4 flux=0 n=100 it=4000 ds=200 tol=1e-7
+wedge_rays_teno_hllc_200 | wedge | case=wedge grid=1 off=0.5 rec=4 flux=0 n=200 it=5000 ds=200 tol=1e-7
+wedge_rays_teno_hllc_400 | wedge | case=wedge grid=1 off=0.5 rec=4 flux=0 n=400 it=6000 ds=200 tol=1e-7
+cyl_first_hlle_24 | cyl | case=cyl rec=0 flux=1 n=24 it=12000 tol=1e-6
+cyl_first_hlle_48 | cyl | case=cyl rec=0 flux=1 n=48 it=20000 tol=1e-6
+cyl_first_hllc_24 | cyl | case=cyl rec=0 flux=0 n=24 it=12000 tol=1e-6
+cyl_first_hllc_48 | cyl | case=cyl rec=0 flux=0 n=48 it=20000 tol=1e-6
+cyl_muscl_hlle_24 | cyl | case=cyl rec=1 flux=1 n=24 it=12000 tol=1e-6
+cyl_muscl_hlle_48 | cyl | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6
+cyl_muscl_hllc_24 | cyl | case=cyl rec=1 flux=0 n=24 it=12000 tol=1e-6
+cyl_muscl_hllc_48 | cyl | case=cyl rec=1 flux=0 n=48 it=20000 tol=1e-6
+cyl_wenoz_hlle_24 | cyl | case=cyl rec=3 flux=1 n=24 it=12000 tol=1e-6
+cyl_wenoz_hlle_48 | cyl | case=cyl rec=3 flux=1 n=48 it=20000 tol=1e-6
+cyl_wenoz_hllc_24 | cyl | case=cyl rec=3 flux=0 n=24 it=12000 tol=1e-6
+cyl_wenoz_hllc_48 | cyl | case=cyl rec=3 flux=0 n=48 it=20000 tol=1e-6
+cyl_teno_hlle_24 | cyl | case=cyl rec=4 flux=1 n=24 it=12000 tol=1e-6
+cyl_teno_hlle_48 | cyl | case=cyl rec=4 flux=1 n=48 it=20000 tol=1e-6
+cyl_teno_hllc_24 | cyl | case=cyl rec=4 flux=0 n=24 it=12000 tol=1e-6
+cyl_teno_hllc_48 | cyl | case=cyl rec=4 flux=0 n=48 it=20000 tol=1e-6
+cyl_muscl_hlle_48_minmod | limiter | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 lim=0
+cyl_muscl_hllc_48_minmod | limiter | case=cyl rec=1 flux=0 n=48 it=20000 tol=1e-6 lim=0
+cyl_muscl_hlle_48_vanleer | limiter | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 lim=1
+cyl_muscl_hllc_48_vanleer | limiter | case=cyl rec=1 flux=0 n=48 it=20000 tol=1e-6 lim=1
+cyl_muscl_hlle_48_d1 | offset | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 off=0.125
+cyl_muscl_hllc_48_d1 | offset | case=cyl rec=1 flux=0 n=48 it=12000 tol=1e-6 off=0.125
+cyl_teno_hlle_48_d1 | offset | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 off=0.125
+cyl_teno_hllc_48_d1 | offset | case=cyl rec=4 flux=0 n=48 it=12000 tol=1e-6 off=0.125
+cyl_muscl_hlle_48_d2 | offset | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 off=0.25
+cyl_muscl_hllc_48_d2 | offset | case=cyl rec=1 flux=0 n=48 it=12000 tol=1e-6 off=0.25
+cyl_teno_hlle_48_d2 | offset | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 off=0.25
+cyl_teno_hllc_48_d2 | offset | case=cyl rec=4 flux=0 n=48 it=12000 tol=1e-6 off=0.25
+cyl_muscl_hlle_48_d3 | offset | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 off=0.375
+cyl_muscl_hllc_48_d3 | offset | case=cyl rec=1 flux=0 n=48 it=12000 tol=1e-6 off=0.375
+cyl_teno_hlle_48_d3 | offset | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 off=0.375
+cyl_teno_hllc_48_d3 | offset | case=cyl rec=4 flux=0 n=48 it=12000 tol=1e-6 off=0.375
+cyl_muscl_hlle_48_d4 | offset | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 off=0.5
+cyl_muscl_hllc_48_d4 | offset | case=cyl rec=1 flux=0 n=48 it=12000 tol=1e-6 off=0.5
+cyl_teno_hlle_48_d4 | offset | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 off=0.5
+cyl_teno_hllc_48_d4 | offset | case=cyl rec=4 flux=0 n=48 it=12000 tol=1e-6 off=0.5
+cyl_muscl_hlle_48_d5 | offset | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 off=0.625
+cyl_muscl_hllc_48_d5 | offset | case=cyl rec=1 flux=0 n=48 it=12000 tol=1e-6 off=0.625
+cyl_teno_hlle_48_d5 | offset | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 off=0.625
+cyl_teno_hllc_48_d5 | offset | case=cyl rec=4 flux=0 n=48 it=12000 tol=1e-6 off=0.625
+cyl_muscl_hlle_48_d6 | offset | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 off=0.75
+cyl_muscl_hllc_48_d6 | offset | case=cyl rec=1 flux=0 n=48 it=12000 tol=1e-6 off=0.75
+cyl_teno_hlle_48_d6 | offset | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 off=0.75
+cyl_teno_hllc_48_d6 | offset | case=cyl rec=4 flux=0 n=48 it=12000 tol=1e-6 off=0.75
+cyl_muscl_hlle_48_d7 | offset | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 off=0.875
+cyl_muscl_hllc_48_d7 | offset | case=cyl rec=1 flux=0 n=48 it=12000 tol=1e-6 off=0.875
+cyl_teno_hlle_48_d7 | offset | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 off=0.875
+cyl_teno_hllc_48_d7 | offset | case=cyl rec=4 flux=0 n=48 it=12000 tol=1e-6 off=0.875
+cyl_muscl_hlle_48_M4 | mach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=4
+cyl_muscl_hllc_48_M4 | mach | case=cyl rec=1 flux=0 n=48 it=12000 tol=1e-6 M=4
+cyl_teno_hlle_48_M4 | mach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=4
+cyl_teno_hllc_48_M4 | mach | case=cyl rec=4 flux=0 n=48 it=12000 tol=1e-6 M=4
+cyl_muscl_hlle_48_M10 | mach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=10
+cyl_muscl_hllc_48_M10 | mach | case=cyl rec=1 flux=0 n=48 it=12000 tol=1e-6 M=10
+cyl_teno_hlle_48_M10 | mach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=10
+cyl_teno_hllc_48_M10 | mach | case=cyl rec=4 flux=0 n=48 it=12000 tol=1e-6 M=10
+cyl_muscl_hlle_48_M20 | mach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=20
+cyl_muscl_hllc_48_M20 | mach | case=cyl rec=1 flux=0 n=48 it=12000 tol=1e-6 M=20
+cyl_teno_hlle_48_M20 | mach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=20
+cyl_teno_hllc_48_M20 | mach | case=cyl rec=4 flux=0 n=48 it=12000 tol=1e-6 M=20
+cyl_teno_hlle_96 | fine | case=cyl rec=4 flux=1 n=96 it=30000 tol=1e-6
+cyl_teno_hllc_96 | fine | case=cyl rec=4 flux=0 n=96 it=30000 tol=1e-6
+cyl_muscl_hlle_96 | fine | case=cyl rec=1 flux=1 n=96 it=30000 tol=1e-6
+cyl_muscl_hllc_96 | fine | case=cyl rec=1 flux=0 n=96 it=30000 tol=1e-6
+cyl_muscl_hlle_24_d1 | offset24 | case=cyl rec=1 flux=1 n=24 it=12000 tol=1e-6 off=0.125
+cyl_muscl_hllc_24_d1 | offset24 | case=cyl rec=1 flux=0 n=24 it=12000 tol=1e-6 off=0.125
+cyl_teno_hlle_24_d1 | offset24 | case=cyl rec=4 flux=1 n=24 it=12000 tol=1e-6 off=0.125
+cyl_teno_hllc_24_d1 | offset24 | case=cyl rec=4 flux=0 n=24 it=12000 tol=1e-6 off=0.125
+cyl_muscl_hlle_24_d2 | offset24 | case=cyl rec=1 flux=1 n=24 it=12000 tol=1e-6 off=0.25
+cyl_muscl_hllc_24_d2 | offset24 | case=cyl rec=1 flux=0 n=24 it=12000 tol=1e-6 off=0.25
+cyl_teno_hlle_24_d2 | offset24 | case=cyl rec=4 flux=1 n=24 it=12000 tol=1e-6 off=0.25
+cyl_teno_hllc_24_d2 | offset24 | case=cyl rec=4 flux=0 n=24 it=12000 tol=1e-6 off=0.25
+cyl_muscl_hlle_24_d3 | offset24 | case=cyl rec=1 flux=1 n=24 it=12000 tol=1e-6 off=0.375
+cyl_muscl_hllc_24_d3 | offset24 | case=cyl rec=1 flux=0 n=24 it=12000 tol=1e-6 off=0.375
+cyl_teno_hlle_24_d3 | offset24 | case=cyl rec=4 flux=1 n=24 it=12000 tol=1e-6 off=0.375
+cyl_teno_hllc_24_d3 | offset24 | case=cyl rec=4 flux=0 n=24 it=12000 tol=1e-6 off=0.375
+cyl_muscl_hlle_24_d4 | offset24 | case=cyl rec=1 flux=1 n=24 it=12000 tol=1e-6 off=0.5
+cyl_muscl_hllc_24_d4 | offset24 | case=cyl rec=1 flux=0 n=24 it=12000 tol=1e-6 off=0.5
+cyl_teno_hlle_24_d4 | offset24 | case=cyl rec=4 flux=1 n=24 it=12000 tol=1e-6 off=0.5
+cyl_teno_hllc_24_d4 | offset24 | case=cyl rec=4 flux=0 n=24 it=12000 tol=1e-6 off=0.5
+cyl_muscl_hlle_24_d5 | offset24 | case=cyl rec=1 flux=1 n=24 it=12000 tol=1e-6 off=0.625
+cyl_muscl_hllc_24_d5 | offset24 | case=cyl rec=1 flux=0 n=24 it=12000 tol=1e-6 off=0.625
+cyl_teno_hlle_24_d5 | offset24 | case=cyl rec=4 flux=1 n=24 it=12000 tol=1e-6 off=0.625
+cyl_teno_hllc_24_d5 | offset24 | case=cyl rec=4 flux=0 n=24 it=12000 tol=1e-6 off=0.625
+cyl_muscl_hlle_24_d6 | offset24 | case=cyl rec=1 flux=1 n=24 it=12000 tol=1e-6 off=0.75
+cyl_muscl_hllc_24_d6 | offset24 | case=cyl rec=1 flux=0 n=24 it=12000 tol=1e-6 off=0.75
+cyl_teno_hlle_24_d6 | offset24 | case=cyl rec=4 flux=1 n=24 it=12000 tol=1e-6 off=0.75
+cyl_teno_hllc_24_d6 | offset24 | case=cyl rec=4 flux=0 n=24 it=12000 tol=1e-6 off=0.75
+cyl_muscl_hlle_24_d7 | offset24 | case=cyl rec=1 flux=1 n=24 it=12000 tol=1e-6 off=0.875
+cyl_muscl_hllc_24_d7 | offset24 | case=cyl rec=1 flux=0 n=24 it=12000 tol=1e-6 off=0.875
+cyl_teno_hlle_24_d7 | offset24 | case=cyl rec=4 flux=1 n=24 it=12000 tol=1e-6 off=0.875
+cyl_teno_hllc_24_d7 | offset24 | case=cyl rec=4 flux=0 n=24 it=12000 tol=1e-6 off=0.875
