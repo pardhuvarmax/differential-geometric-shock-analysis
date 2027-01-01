@@ -127,7 +127,7 @@ All options are listed at the top of `src/dgsa.cpp`.
 | Robustness | a face falls back to first order if a reconstructed density or pressure is not positive; every fallback is counted |
 | Cylinder | front half only, 90°, symmetric about the axis, with supersonic outflow. The wake, which kept several pilot runs from converging, is left out |
 
-Reconstruction and HLLC come from [shock-interactions](https://github.com/pardhuvarmax/shock-interactions). The cylinder grid is that of the bow-shock repository, so 48 x 240 cells here match its 96 x 240.
+Reconstruction and HLLC come from [shock-interactions](https://github.com/pardhuvarmax/shock-interactions). The cylinder grid is that of the [hypersonic-shock-geometry](https://github.com/pardhuvarmax/hypersonic-shock-geometry) repository, so 48 x 240 cells here match its 96 x 240.
 
 ## Measuring a captured shock
 
