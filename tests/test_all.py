@@ -14,8 +14,10 @@ import shock
 from fields import load
 from locators import averaged, offsets
 from reference import Fitted, billig, oblique
+from riemann import PROBLEMS, sample, star
+from rotated import growth, rotated
 from run_cases import read_cases
-from verification import sod, sod_error, vortex_error
+from verification import riemann_error, sod, sod_error, vortex_error
 
 SOLVER = ROOT + "/bin/dgsa"
 needs_solver = pytest.mark.skipif(not os.path.exists(SOLVER), reason="solver not built; run make")
@@ -30,6 +32,42 @@ def test_sod_plateaus():
     r, u, p = sod(np.array([0.5, 1.2]))  # textbook: p = 0.30313, u = 0.92745
     assert (p[0], u[0]) == pytest.approx((0.30313, 0.92745), abs=1e-5)
     assert r == pytest.approx((0.42632, 0.26557), abs=1e-5)
+
+
+def test_star_states():
+    # Toro, Riemann Solvers and Numerical Methods, tests 1 and 2; Lax's problem
+    for name, p, u in (("sod", 0.30313, 0.92745), ("123", 0.00189, 0.0), ("lax", 2.4661, 1.5287)):
+        assert star(*PROBLEMS[name][:2]) == pytest.approx((p, u), abs=1e-4)
+
+
+def test_exact_solution_satisfies_the_shock_relations():
+    L, R, t = PROBLEMS["lax"]
+    s = R[1] + np.sqrt(1.4 * R[2] / R[0] * (2.4 / 2.8 * star(L, R)[0] / R[2] + 0.4 / 2.8))
+    (r1, r2), (u1, u2), (p1, p2) = sample(L, R, np.array([s - 1e-6, s + 1e-6]))
+    assert r1 * (s - u1) == pytest.approx(r2 * (s - u2), rel=1e-5)
+    assert p1 + r1 * (s - u1) ** 2 == pytest.approx(p2 + r2 * (s - u2) ** 2, rel=1e-5)
+
+
+def test_riemann_problems_converge():
+    for p in PROBLEMS:
+        for r in ("first", "muscl", "wenoz", "teno"):
+            for f in ("hlle", "hllc"):
+                order = np.log2(riemann_error(p, r, f, 200) / riemann_error(p, r, f, 800)) / 2
+                assert (0.5 if r == "first" else 0.75) < order < 1.1
+
+
+def test_shock_keeps_its_place_at_every_angle():
+    for k in ("0", "8", "18", "27", "45"):
+        for r in ("muscl", "wenoz", "teno"):
+            lead, ripple, _ = rotated(f"rotated_{k}_{r}_hlle_200")
+            assert 0 < lead < 0.6 and ripple < 0.01
+
+
+def test_odd_even_decoupling():
+    for r in ("first", "muscl", "wenoz", "teno"):
+        assert growth(f"oddeven_0_{r}_hllc")[1].max() > 0.1  # shock along the grid: HLLC lets the ripple grow
+        assert growth(f"oddeven_0_{r}_hlle")[1].max() < 0.005  # HLLE does not
+        assert growth(f"oddeven_8_{r}_hllc")[1].max() < 0.1  # nor does it grow once the shock is turned
 
 
 def test_fitted_flow_agrees_with_an_independent_solution():
@@ -70,14 +108,11 @@ def test_equal_area_locator_removes_the_scatter():
 
 
 def test_every_run_has_a_log_and_a_field():
-    failed = []
     for name, (group, args) in read_cases().items():
         assert os.path.exists(f"{ROOT}/data/logs/{name}.txt"), name
-        if "NaN" in open(f"{ROOT}/data/logs/{name}.txt").read():
-            failed.append(name)
-        elif group != "vortex":
+        assert "NaN" not in open(f"{ROOT}/data/logs/{name}.txt").read(), name
+        if group != "vortex":
             assert os.path.exists(f"{ROOT}/data/fields/{name}.bin.xz"), name
-    assert failed == ["cyl_teno_hllc_48_M10", "cyl_teno_hllc_48_M20"]  # reported in the README
 
 
 def test_orders():
@@ -105,6 +140,13 @@ def test_stagnation_pressure():
     w = load("cyl_muscl_hlle_48")[2]
     pitot = (2.4**2 * 36 / (4 * 1.4 * 36 - 0.8)) ** 3.5 * (1 - 1.4 + 2.8 * 36) / 2.4
     assert 1.4 * w[0, 0, 3] == pytest.approx(pitot, rel=0.005)
+
+
+@needs_solver
+def test_solver_survives_a_near_vacuum(tmp_path):
+    args = read_cases()["riemann_123_teno_hllc_100"][1]
+    r = subprocess.run([SOLVER] + args + [f"out={tmp_path}/a"], check=True, capture_output=True, text=True)
+    assert "repaired=" in r.stdout
 
 
 @needs_solver
