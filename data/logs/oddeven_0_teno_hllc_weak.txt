@@ -1,0 +1,1 @@
+oddeven_0_teno_hllc_weak it=3231 residual=0 fallbacks=9121 snapshots=20 cells=24000

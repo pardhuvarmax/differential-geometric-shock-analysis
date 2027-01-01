@@ -1,0 +1,1 @@
+rotated_18_first_hllc_200 it=479 residual=0 fallbacks=0 snapshots=10 cells=39600

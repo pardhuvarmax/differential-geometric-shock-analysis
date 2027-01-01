@@ -1,0 +1,1 @@
+oddeven_0_teno_hlle it=3001 residual=0 fallbacks=8898 snapshots=20 cells=24000

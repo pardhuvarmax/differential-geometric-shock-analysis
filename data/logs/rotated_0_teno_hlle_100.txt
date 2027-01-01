@@ -1,0 +1,1 @@
+rotated_0_teno_hlle_100 it=216 residual=0 fallbacks=1600 snapshots=10 cells=10000

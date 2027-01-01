@@ -1,0 +1,1 @@
+rotated_18_wenoz_hllc_100 it=240 residual=0 fallbacks=0 snapshots=10 cells=10200

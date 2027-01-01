@@ -1,0 +1,1 @@
+oddeven_8_teno_hllc it=3184 residual=0 fallbacks=7677 snapshots=20 cells=28000

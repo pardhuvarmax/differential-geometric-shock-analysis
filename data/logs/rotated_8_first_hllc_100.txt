@@ -1,0 +1,1 @@
+rotated_8_first_hllc_100 it=233 residual=0 fallbacks=0 snapshots=10 cells=9800

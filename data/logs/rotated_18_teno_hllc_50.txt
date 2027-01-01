@@ -1,0 +1,1 @@
+rotated_18_teno_hllc_50 it=120 residual=0 fallbacks=200 snapshots=10 cells=2400

@@ -1,1 +1,1 @@
-NaN at step 9579
+cyl_teno_hllc_48_M20 it=12000 residual=7.888e+00 fallbacks=159416 snapshots=10 cells=11520 Mcellstage/s=3.62 repaired=3
