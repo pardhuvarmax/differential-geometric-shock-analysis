@@ -5,6 +5,7 @@
 //
 //   case     sod     shock tube along x, against the exact Riemann solution (T1)
 //            vortex  isentropic vortex on a periodic square, prints the error and writes no field (T2)
+//            tube    Riemann problem or moving shock, at an angle to the grid (T1, T3)
 //            wedge   attached oblique shock on a ramp, in axes that follow the ramp (T5)
 //            cyl     blunt circular cylinder, front half, symmetric about y = 0 (T6)
 //   rec      0 first order, 1 MUSCL in primitive variables, 2 WENO5-JS, 3 WENO5-Z, 4 TENO5
@@ -18,17 +19,25 @@
 //   cfl      Courant number (0.5)   it       largest number of steps      tol   density residual to stop at
 //   start    first-order steps at the beginning
 //   ns, ds   number of density snapshots at the end and the steps between them
-//   t        end time (sod, vortex)
+//   t        end time (sod, vortex, tube)
+//   rl ul pl rr ur pr   tube: left and right states; Ms > 0 replaces them by a shock of that Mach number that
+//                       runs into gas at rest with rho = 1 and p = 1 / 1.4
+//   a, b     tube: the front is turned by atan(a / b); nj must be a multiple of b
+//   L, x0    tube: length of the domain and where the front meets y = 0 (n is cells per unit length)
+//   noise    tube: relative amplitude of random density disturbances ahead of the front
 //
 // Method: finite volumes with one flux per face, third-order strong-stability-preserving Runge-Kutta, local
 // time steps for the steady cases. A face falls back to first order if a reconstructed density or pressure is
-// not positive; these are counted. Reconstruction and HLLC are those of the shock-interactions repository.
+// not positive, and a cell to first-order HLLE fluxes if a stage would leave it so; both are counted and printed
+// ("repaired" only if it happened). Reconstruction and HLLC are those of the shock-interactions repository.
+// The tube writes ns snapshots at equal times from the fraction "from" of the end time (0.5) to the end.
 // Output: STEM.bin (field), STEM.snap (snapshots), STEM.log (step, residual, fallbacks). See docs/data_format.md.
 #include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <functional>
 #include <map>
 #include <string>
 #include <vector>
@@ -201,9 +210,11 @@ static inline V4 riem(const V4 &L, const V4 &R, D nx, D ny, bool hll) {
 }
 
 struct Sim {
-    int ni, nj, cas = 0; // cas: 0 vortex 1 sod 2 wedge 3 cylinder
+    int ni, nj, cas = 0; // cas: 0 vortex 1 sod 2 wedge 3 cylinder 4 tube
+    int shift = 0;       // tube: cells by which the flow moves along x over the height of the domain
     vector<D> x, y, vol, ilx, ily, jlx, jly, dt;
-    vector<V4> U, U0, Rh, Fi, Gj;
+    vector<V4> U, U0, Us, Rh, Fi, Gj;
+    long long NFIX = 0; // cell updates repaired because density or pressure was not positive
     vector<V4> left; // wedge, grid=1: inflow state of each row
     V4 inf;
     int id(int i, int j) const {
@@ -267,6 +278,19 @@ struct Sim {
                 }
             return;
         }
+        if (cas == 4) { // the flow repeats itself along the front, which needs no boundary condition there
+            for (int j = 0; j < nj; j++)
+                for (int k = 1; k <= 3; k++) {
+                    U[id(-k, j)] = U[id(0, j)];
+                    U[id(ni - 1 + k, j)] = U[id(ni - 1, j)];
+                }
+            for (int i = 0; i < ni; i++)
+                for (int k = 1; k <= 3; k++) {
+                    U[id(i, -k)] = U[id(min(ni - 1, max(0, i - shift)), nj - k)];
+                    U[id(i, nj - 1 + k)] = U[id(min(ni - 1, max(0, i + shift)), k - 1)];
+                }
+            return;
+        }
         for (int j = 0; j < nj; j++)
             for (int k = 1; k <= 3; k++) {
                 U[id(-k, j)] = cas == 3   ? mirror(U[id(k - 1, j)], 0, 1)
@@ -307,7 +331,7 @@ struct Sim {
                         s[m] = U[id(i, j - 3 + m)];
                     recon(s, nx, ny, L, R);
                     V4 f = riem(L, R, nx, ny, HLL);
-                    if (cas >= 2 && j == 0) { // slip wall: pressure only, from the symmetric Riemann problem
+                    if ((cas == 2 || cas == 3) && j == 0) { // slip wall: pressure only, from the symmetric Riemann problem
                         D p = nx * f[1] + ny * f[2];
                         f = {{0, p * nx, p * ny, 0}};
                     }
@@ -326,6 +350,8 @@ struct Sim {
     // largest stable step of every cell; returns the smallest
     D steps(D cfl) {
         D m = 1e99;
+        if (!isfinite(U[id(0, 0)][0]))
+            return NAN;
 #pragma omp parallel for reduction(min : m)
         for (int j = 0; j < nj; j++)
             for (int i = 0; i < ni; i++) {
@@ -340,6 +366,56 @@ struct Sim {
             }
         return m;
     }
+    // Cells that a stage leaves with a non-positive density or pressure get first-order HLLE fluxes on all four
+    // faces, and the stage is repeated for them and their neighbours. Conservative; the same for every scheme.
+    void repair(D a0, D fixed) {
+        for (int pass = 0; pass < 20; pass++) {
+            vector<int> bad;
+            for (int j = 0; j < nj; j++)
+                for (int i = 0; i < ni; i++)
+                    if (!(U[id(i, j)][0] > 1e-10) || !(pres(U[id(i, j)]) > 1e-10))
+                        bad.push_back(j * ni + i);
+            if (bad.empty())
+                return;
+            NFIX += bad.size();
+            vector<char> redo(ni * nj, 0);
+            auto face = [&](V4 &F, int a, int b, D lx, D ly) {
+                D l = hypot(lx, ly);
+                F = riem(Us[a], Us[b], lx / l, ly / l, true);
+                for (int k = 0; k < 4; k++)
+                    F[k] *= l;
+            };
+            auto mark = [&](int i, int j) {
+                if (i >= 0 && j >= 0 && i < ni && j < nj)
+                    redo[j * ni + i] = 1;
+            };
+            for (int c : bad) {
+                int i = c % ni, j = c / ni;
+                for (int e = 0; e < 2; e++) {
+                    int q = j * (ni + 1) + i + e;
+                    face(Fi[q], id(i + e - 1, j), id(i + e, j), ilx[q], ily[q]);
+                    q = (j + e) * ni + i;
+                    if (j + e > 0 || (cas != 2 && cas != 3)) // the wall flux stays
+                        face(Gj[q], id(i, j + e - 1), id(i, j + e), jlx[q], jly[q]);
+                }
+                mark(i, j);
+                mark(i - 1, j);
+                mark(i + 1, j);
+                mark(i, j - 1);
+                mark(i, j + 1);
+            }
+            for (int j = 0; j < nj; j++)
+                for (int i = 0; i < ni; i++)
+                    if (redo[j * ni + i]) {
+                        int a = id(i, j);
+                        D h = (fixed > 0 ? fixed : dt[j * ni + i]) / vol[j * ni + i];
+                        for (int k = 0; k < 4; k++)
+                            U[a][k] = a0 * U0[a][k] +
+                                      (1 - a0) * (Us[a][k] - h * (Fi[j * (ni + 1) + i + 1][k] - Fi[j * (ni + 1) + i][k] +
+                                                                  Gj[(j + 1) * ni + i][k] - Gj[j * ni + i][k]));
+                    }
+        }
+    }
     // one Runge-Kutta step; fixed > 0 is a common step, otherwise local steps; returns the density residual
     D step(D fixed) {
         U0 = U;
@@ -347,6 +423,7 @@ struct Sim {
         const D A[3] = {0, .75, 1. / 3};
         for (int s = 0; s < 3; s++) {
             rhs();
+            Us = U;
 #pragma omp parallel for reduction(+ : res)
             for (int j = 0; j < nj; j++)
                 for (int i = 0; i < ni; i++) {
@@ -357,6 +434,7 @@ struct Sim {
                     if (s == 0)
                         res += Rh[a][0] * Rh[a][0];
                 }
+            repair(A[s], fixed);
         }
         return sqrt(res / (ni * nj));
     }
@@ -388,6 +466,82 @@ static D shock_angle(D M, D th) {
         (turn(c) < th ? a : b) = c;
     }
     return a;
+}
+// Riemann problem or moving shock whose front is turned by atan(a / b). The start is the exact cell average.
+static int tube(Sim &S, int n, D cfl, const string &out, const function<D(string, D)> &G) {
+    int a = G("a", 0), b = G("b", 1), nj = G("nj", 4 * b), ni = lround(n * G("L", 1)), ns = G("ns", 10);
+    if (nj % b || nj < 4) {
+        fprintf(stderr, "nj must be a multiple of b and at least 4\n");
+        return 2;
+    }
+    D t0 = G("from", .5), ca = b / hypot(a, b), sa = a / hypot(a, b), x0 = G("x0", .5) * n, T = G("t", .2), Ms = G("Ms", 0);
+    D l[3] = {G("rl", 1), G("ul", 0), G("pl", 1)}, r[3] = {G("rr", .125), G("ur", 0), G("pr", .1)};
+    if (Ms > 0) {
+        r[0] = 1;
+        r[1] = 0;
+        r[2] = 1 / g;
+        l[0] = (g + 1) * Ms * Ms / ((g - 1) * Ms * Ms + 2);
+        l[1] = Ms * (1 - 1 / l[0]);
+        l[2] = (1 + 2 * g / (g + 1) * (Ms * Ms - 1)) / g;
+    }
+    S.cas = 4;
+    S.shift = nj / b * a;
+    S.init(ni, nj);
+    for (int j = 0; j <= nj; j++)
+        for (int i = 0; i <= ni; i++) {
+            S.x[S.nd(i, j)] = (D)i / n;
+            S.y[S.nd(i, j)] = (D)j / n;
+        }
+    S.metrics();
+    V4 A = cons(l[0], l[1] * ca, l[1] * sa, l[2]), B = cons(r[0], r[1] * ca, r[1] * sa, r[2]);
+    unsigned long long seed = 1;
+    D noise = G("noise", 0);
+    for (int j = 0; j < nj; j++)
+        for (int i = 0; i < ni; i++) {
+            D f = 0, c = x0 - (D)((long)i * b + (long)j * a) / b; // same number in all cells that see the same flow
+            for (int k = 0; k < 1000; k++)
+                f += min(1., max(0., c - (k + .5) / 1000 * a / b)) / 1000;
+            V4 &u = S.U[S.id(i, j)];
+            for (int k = 0; k < 4; k++)
+                u[k] = f * A[k] + (1 - f) * B[k];
+            if (noise > 0 && f == 0) {
+                seed = seed * 6364136223846793005ULL + 1442695040888963407ULL;
+                V4 w = prim(u);
+                u = cons(w[0] * (1 + noise * ((D)(seed >> 33) / (1ULL << 30) - 1)), w[1], w[2], w[3]);
+            }
+        }
+    FILE *sn = fopen((out + ".snap").c_str(), "wb");
+    int it = 0;
+    D t = 0;
+    for (int k = 1; k <= ns; k++) {
+        D te = T * (t0 + (1 - t0) * k / ns);
+        while (t < te - 1e-12) {
+            D d = min(S.steps(cfl), te - t);
+            if (!(d > 0)) {
+                printf("NaN at step %d\n", it);
+                return 1;
+            }
+            S.step(d);
+            t += d;
+            it++;
+        }
+        for (int j = 0; j < nj; j++)
+            for (int i = 0; i < ni; i++) {
+                float q = S.U[S.id(i, j)][0];
+                fwrite(&q, 4, 1, sn);
+            }
+    }
+    fclose(sn);
+    S.dump(out);
+    printf("%s it=%d residual=0 fallbacks=%lld snapshots=%d cells=%d", out.c_str(), it, NFB, ns, ni * nj);
+    printf(S.NFIX ? " repaired=%lld\n" : "\n", S.NFIX);
+    for (int j = 0; j < nj; j++)
+        for (int i = 0; i < ni; i++)
+            if (!okst(S.U[S.id(i, j)])) {
+                printf("NaN in the final field\n");
+                return 1;
+            }
+    return 0;
 }
 static int vortex(Sim &S, int n, D cfl) {
     S.init(n, n);
@@ -439,8 +593,8 @@ int main(int c, char **v) {
     }
     auto G = [&](string k, D d) { return o.count(k) ? atof(o[k].c_str()) : d; };
     string cs = o["case"], out = o["out"];
-    if ((cs != "vortex" && cs != "sod" && cs != "wedge" && cs != "cyl") || (cs != "vortex" && out.empty())) {
-        fprintf(stderr, "usage: dgsa case=sod|vortex|wedge|cyl out=STEM [key=value ...], see src/dgsa.cpp\n");
+    if ((cs != "vortex" && cs != "sod" && cs != "wedge" && cs != "cyl" && cs != "tube") || (cs != "vortex" && out.empty())) {
+        fprintf(stderr, "usage: dgsa case=sod|vortex|tube|wedge|cyl out=STEM [key=value ...], see src/dgsa.cpp\n");
         return 2;
     }
     const int rec = REC = G("rec", 1);
@@ -453,6 +607,8 @@ int main(int c, char **v) {
         HLL = G("flux", 0);
         return vortex(S, n, cfl);
     }
+    if (cs == "tube")
+        return tube(S, n, cfl, out, G);
     if (cs == "sod") {
         S.cas = 1;
         S.init(n, 1);
@@ -563,6 +719,7 @@ int main(int c, char **v) {
         remove((out + ".snap").c_str());
     S.dump(out);
     D w = chrono::duration<D>(chrono::steady_clock::now() - T0).count();
-    printf("%s it=%d residual=%.3e fallbacks=%lld snapshots=%d cells=%d Mcellstage/s=%.2f\n", out.c_str(), it, res,
+    printf("%s it=%d residual=%.3e fallbacks=%lld snapshots=%d cells=%d Mcellstage/s=%.2f", out.c_str(), it, res,
            NFB, got, n * nj, 3e-6 * it * n * nj / w);
+    printf(S.NFIX ? " repaired=%lld\n" : "\n", S.NFIX);
 }
