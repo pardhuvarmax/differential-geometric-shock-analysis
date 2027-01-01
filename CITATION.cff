@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Differential-Geometric Analysis of Shock Structures in Two-Dimensional Hypersonic Flows: Solver, Shock-Geometry Measurement, Data and Research Proposal"
+type: software
+authors:
+  - family-names: Konduru
+    given-names: Pardhu Sri Rushi Varma
+    orcid: "https://orcid.org/0009-0005-3251-9944"
+repository-code: "https://github.com/pardhuvarmax/differential-geometric-shock-analysis"
+license: MIT
+date-released: "2027-01-02"
+keywords:
+  - computational fluid dynamics
+  - hypersonic flow
+  - bow shock
+  - shock curvature
+  - shock capturing
+  - differential geometry
+  - TENO
+abstract: >-
+  Which part of a shock-capturing scheme bends the shock? A two-dimensional finite-volume solver in which
+  reconstruction and flux change independently, a way to locate a captured shock by conserved mass, runs for
+  an oblique shock and a blunt cylinder measured against exact and shock-fitted shapes, and a research proposal.
