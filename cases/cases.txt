@@ -133,3 +133,276 @@ cyl_muscl_hlle_24_d7 | offset24 | case=cyl rec=1 flux=1 n=24 it=12000 tol=1e-6 o
 cyl_muscl_hllc_24_d7 | offset24 | case=cyl rec=1 flux=0 n=24 it=12000 tol=1e-6 off=0.875
 cyl_teno_hlle_24_d7 | offset24 | case=cyl rec=4 flux=1 n=24 it=12000 tol=1e-6 off=0.875
 cyl_teno_hllc_24_d7 | offset24 | case=cyl rec=4 flux=0 n=24 it=12000 tol=1e-6 off=0.875
+vortex_first_20 | vortex | case=vortex rec=0 n=20
+vortex_first_40 | vortex | case=vortex rec=0 n=40
+vortex_first_80 | vortex | case=vortex rec=0 n=80
+vortex_first_160 | vortex | case=vortex rec=0 n=160
+vortex_muscl_160 | vortex | case=vortex rec=1 n=160
+vortex_wenoz_160 | vortex | case=vortex rec=3 n=160
+vortex_teno_160 | vortex | case=vortex rec=4 n=160
+riemann_sod_first_hlle_100 | riemann | case=tube t=0.2 rec=0 flux=1 n=100 ns=1
+riemann_sod_first_hlle_200 | riemann | case=tube t=0.2 rec=0 flux=1 n=200 ns=1
+riemann_sod_first_hlle_400 | riemann | case=tube t=0.2 rec=0 flux=1 n=400 ns=1
+riemann_sod_first_hlle_800 | riemann | case=tube t=0.2 rec=0 flux=1 n=800 ns=1
+riemann_sod_first_hllc_100 | riemann | case=tube t=0.2 rec=0 flux=0 n=100 ns=1
+riemann_sod_first_hllc_200 | riemann | case=tube t=0.2 rec=0 flux=0 n=200 ns=1
+riemann_sod_first_hllc_400 | riemann | case=tube t=0.2 rec=0 flux=0 n=400 ns=1
+riemann_sod_first_hllc_800 | riemann | case=tube t=0.2 rec=0 flux=0 n=800 ns=1
+riemann_sod_muscl_hlle_100 | riemann | case=tube t=0.2 rec=1 flux=1 n=100 ns=1
+riemann_sod_muscl_hlle_200 | riemann | case=tube t=0.2 rec=1 flux=1 n=200 ns=1
+riemann_sod_muscl_hlle_400 | riemann | case=tube t=0.2 rec=1 flux=1 n=400 ns=1
+riemann_sod_muscl_hlle_800 | riemann | case=tube t=0.2 rec=1 flux=1 n=800 ns=1
+riemann_sod_muscl_hllc_100 | riemann | case=tube t=0.2 rec=1 flux=0 n=100 ns=1
+riemann_sod_muscl_hllc_200 | riemann | case=tube t=0.2 rec=1 flux=0 n=200 ns=1
+riemann_sod_muscl_hllc_400 | riemann | case=tube t=0.2 rec=1 flux=0 n=400 ns=1
+riemann_sod_muscl_hllc_800 | riemann | case=tube t=0.2 rec=1 flux=0 n=800 ns=1
+riemann_sod_wenoz_hlle_100 | riemann | case=tube t=0.2 rec=3 flux=1 n=100 ns=1
+riemann_sod_wenoz_hlle_200 | riemann | case=tube t=0.2 rec=3 flux=1 n=200 ns=1
+riemann_sod_wenoz_hlle_400 | riemann | case=tube t=0.2 rec=3 flux=1 n=400 ns=1
+riemann_sod_wenoz_hlle_800 | riemann | case=tube t=0.2 rec=3 flux=1 n=800 ns=1
+riemann_sod_wenoz_hllc_100 | riemann | case=tube t=0.2 rec=3 flux=0 n=100 ns=1
+riemann_sod_wenoz_hllc_200 | riemann | case=tube t=0.2 rec=3 flux=0 n=200 ns=1
+riemann_sod_wenoz_hllc_400 | riemann | case=tube t=0.2 rec=3 flux=0 n=400 ns=1
+riemann_sod_wenoz_hllc_800 | riemann | case=tube t=0.2 rec=3 flux=0 n=800 ns=1
+riemann_sod_teno_hlle_100 | riemann | case=tube t=0.2 rec=4 flux=1 n=100 ns=1
+riemann_sod_teno_hlle_200 | riemann | case=tube t=0.2 rec=4 flux=1 n=200 ns=1
+riemann_sod_teno_hlle_400 | riemann | case=tube t=0.2 rec=4 flux=1 n=400 ns=1
+riemann_sod_teno_hlle_800 | riemann | case=tube t=0.2 rec=4 flux=1 n=800 ns=1
+riemann_sod_teno_hllc_100 | riemann | case=tube t=0.2 rec=4 flux=0 n=100 ns=1
+riemann_sod_teno_hllc_200 | riemann | case=tube t=0.2 rec=4 flux=0 n=200 ns=1
+riemann_sod_teno_hllc_400 | riemann | case=tube t=0.2 rec=4 flux=0 n=400 ns=1
+riemann_sod_teno_hllc_800 | riemann | case=tube t=0.2 rec=4 flux=0 n=800 ns=1
+riemann_lax_first_hlle_100 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=0 flux=1 n=100 ns=1
+riemann_lax_first_hlle_200 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=0 flux=1 n=200 ns=1
+riemann_lax_first_hlle_400 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=0 flux=1 n=400 ns=1
+riemann_lax_first_hlle_800 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=0 flux=1 n=800 ns=1
+riemann_lax_first_hllc_100 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=0 flux=0 n=100 ns=1
+riemann_lax_first_hllc_200 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=0 flux=0 n=200 ns=1
+riemann_lax_first_hllc_400 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=0 flux=0 n=400 ns=1
+riemann_lax_first_hllc_800 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=0 flux=0 n=800 ns=1
+riemann_lax_muscl_hlle_100 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=1 flux=1 n=100 ns=1
+riemann_lax_muscl_hlle_200 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=1 flux=1 n=200 ns=1
+riemann_lax_muscl_hlle_400 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=1 flux=1 n=400 ns=1
+riemann_lax_muscl_hlle_800 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=1 flux=1 n=800 ns=1
+riemann_lax_muscl_hllc_100 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=1 flux=0 n=100 ns=1
+riemann_lax_muscl_hllc_200 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=1 flux=0 n=200 ns=1
+riemann_lax_muscl_hllc_400 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=1 flux=0 n=400 ns=1
+riemann_lax_muscl_hllc_800 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=1 flux=0 n=800 ns=1
+riemann_lax_wenoz_hlle_100 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=3 flux=1 n=100 ns=1
+riemann_lax_wenoz_hlle_200 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=3 flux=1 n=200 ns=1
+riemann_lax_wenoz_hlle_400 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=3 flux=1 n=400 ns=1
+riemann_lax_wenoz_hlle_800 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=3 flux=1 n=800 ns=1
+riemann_lax_wenoz_hllc_100 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=3 flux=0 n=100 ns=1
+riemann_lax_wenoz_hllc_200 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=3 flux=0 n=200 ns=1
+riemann_lax_wenoz_hllc_400 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=3 flux=0 n=400 ns=1
+riemann_lax_wenoz_hllc_800 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=3 flux=0 n=800 ns=1
+riemann_lax_teno_hlle_100 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=4 flux=1 n=100 ns=1
+riemann_lax_teno_hlle_200 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=4 flux=1 n=200 ns=1
+riemann_lax_teno_hlle_400 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=4 flux=1 n=400 ns=1
+riemann_lax_teno_hlle_800 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=4 flux=1 n=800 ns=1
+riemann_lax_teno_hllc_100 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=4 flux=0 n=100 ns=1
+riemann_lax_teno_hllc_200 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=4 flux=0 n=200 ns=1
+riemann_lax_teno_hllc_400 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=4 flux=0 n=400 ns=1
+riemann_lax_teno_hllc_800 | riemann | case=tube rl=0.445 ul=0.698 pl=3.528 rr=0.5 ur=0 pr=0.571 t=0.14 rec=4 flux=0 n=800 ns=1
+riemann_123_first_hlle_100 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=0 flux=1 n=100 ns=1
+riemann_123_first_hlle_200 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=0 flux=1 n=200 ns=1
+riemann_123_first_hlle_400 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=0 flux=1 n=400 ns=1
+riemann_123_first_hlle_800 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=0 flux=1 n=800 ns=1
+riemann_123_first_hllc_100 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=0 flux=0 n=100 ns=1
+riemann_123_first_hllc_200 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=0 flux=0 n=200 ns=1
+riemann_123_first_hllc_400 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=0 flux=0 n=400 ns=1
+riemann_123_first_hllc_800 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=0 flux=0 n=800 ns=1
+riemann_123_muscl_hlle_100 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=1 flux=1 n=100 ns=1
+riemann_123_muscl_hlle_200 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=1 flux=1 n=200 ns=1
+riemann_123_muscl_hlle_400 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=1 flux=1 n=400 ns=1
+riemann_123_muscl_hlle_800 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=1 flux=1 n=800 ns=1
+riemann_123_muscl_hllc_100 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=1 flux=0 n=100 ns=1
+riemann_123_muscl_hllc_200 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=1 flux=0 n=200 ns=1
+riemann_123_muscl_hllc_400 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=1 flux=0 n=400 ns=1
+riemann_123_muscl_hllc_800 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=1 flux=0 n=800 ns=1
+riemann_123_wenoz_hlle_100 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=3 flux=1 n=100 ns=1
+riemann_123_wenoz_hlle_200 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=3 flux=1 n=200 ns=1
+riemann_123_wenoz_hlle_400 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=3 flux=1 n=400 ns=1
+riemann_123_wenoz_hlle_800 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=3 flux=1 n=800 ns=1
+riemann_123_wenoz_hllc_100 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=3 flux=0 n=100 ns=1
+riemann_123_wenoz_hllc_200 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=3 flux=0 n=200 ns=1
+riemann_123_wenoz_hllc_400 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=3 flux=0 n=400 ns=1
+riemann_123_wenoz_hllc_800 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=3 flux=0 n=800 ns=1
+riemann_123_teno_hlle_100 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=4 flux=1 n=100 ns=1
+riemann_123_teno_hlle_200 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=4 flux=1 n=200 ns=1
+riemann_123_teno_hlle_400 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=4 flux=1 n=400 ns=1
+riemann_123_teno_hlle_800 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=4 flux=1 n=800 ns=1
+riemann_123_teno_hllc_100 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=4 flux=0 n=100 ns=1
+riemann_123_teno_hllc_200 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=4 flux=0 n=200 ns=1
+riemann_123_teno_hllc_400 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=4 flux=0 n=400 ns=1
+riemann_123_teno_hllc_800 | riemann | case=tube rl=1 ul=-2 pl=0.4 rr=1 ur=2 pr=0.4 t=0.15 rec=4 flux=0 n=800 ns=1
+rotated_0_first_hlle_50 | rotated | case=tube Ms=6 a=0 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=0 flux=1 n=50
+rotated_0_first_hlle_100 | rotated | case=tube Ms=6 a=0 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=0 flux=1 n=100
+rotated_0_first_hlle_200 | rotated | case=tube Ms=6 a=0 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=0 flux=1 n=200
+rotated_0_first_hllc_50 | rotated | case=tube Ms=6 a=0 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=0 flux=0 n=50
+rotated_0_first_hllc_100 | rotated | case=tube Ms=6 a=0 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=0 flux=0 n=100
+rotated_0_first_hllc_200 | rotated | case=tube Ms=6 a=0 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=0 flux=0 n=200
+rotated_0_muscl_hlle_50 | rotated | case=tube Ms=6 a=0 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=1 flux=1 n=50
+rotated_0_muscl_hlle_100 | rotated | case=tube Ms=6 a=0 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=1 flux=1 n=100
+rotated_0_muscl_hlle_200 | rotated | case=tube Ms=6 a=0 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=1 flux=1 n=200
+rotated_0_muscl_hllc_50 | rotated | case=tube Ms=6 a=0 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=1 flux=0 n=50
+rotated_0_muscl_hllc_100 | rotated | case=tube Ms=6 a=0 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=1 flux=0 n=100
+rotated_0_muscl_hllc_200 | rotated | case=tube Ms=6 a=0 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=1 flux=0 n=200
+rotated_0_wenoz_hlle_50 | rotated | case=tube Ms=6 a=0 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=3 flux=1 n=50
+rotated_0_wenoz_hlle_100 | rotated | case=tube Ms=6 a=0 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=3 flux=1 n=100
+rotated_0_wenoz_hlle_200 | rotated | case=tube Ms=6 a=0 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=3 flux=1 n=200
+rotated_0_wenoz_hllc_50 | rotated | case=tube Ms=6 a=0 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=3 flux=0 n=50
+rotated_0_wenoz_hllc_100 | rotated | case=tube Ms=6 a=0 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=3 flux=0 n=100
+rotated_0_wenoz_hllc_200 | rotated | case=tube Ms=6 a=0 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=3 flux=0 n=200
+rotated_0_teno_hlle_50 | rotated | case=tube Ms=6 a=0 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=4 flux=1 n=50
+rotated_0_teno_hlle_100 | rotated | case=tube Ms=6 a=0 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=4 flux=1 n=100
+rotated_0_teno_hlle_200 | rotated | case=tube Ms=6 a=0 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=4 flux=1 n=200
+rotated_0_teno_hllc_50 | rotated | case=tube Ms=6 a=0 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=4 flux=0 n=50
+rotated_0_teno_hllc_100 | rotated | case=tube Ms=6 a=0 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=4 flux=0 n=100
+rotated_0_teno_hllc_200 | rotated | case=tube Ms=6 a=0 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=4 flux=0 n=200
+rotated_8_first_hlle_50 | rotated | case=tube Ms=6 a=1 b=7 nj=28 L=2 x0=0.9 t=0.1 rec=0 flux=1 n=50
+rotated_8_first_hlle_100 | rotated | case=tube Ms=6 a=1 b=7 nj=49 L=2 x0=0.9 t=0.1 rec=0 flux=1 n=100
+rotated_8_first_hlle_200 | rotated | case=tube Ms=6 a=1 b=7 nj=98 L=2 x0=0.9 t=0.1 rec=0 flux=1 n=200
+rotated_8_first_hllc_50 | rotated | case=tube Ms=6 a=1 b=7 nj=28 L=2 x0=0.9 t=0.1 rec=0 flux=0 n=50
+rotated_8_first_hllc_100 | rotated | case=tube Ms=6 a=1 b=7 nj=49 L=2 x0=0.9 t=0.1 rec=0 flux=0 n=100
+rotated_8_first_hllc_200 | rotated | case=tube Ms=6 a=1 b=7 nj=98 L=2 x0=0.9 t=0.1 rec=0 flux=0 n=200
+rotated_8_muscl_hlle_50 | rotated | case=tube Ms=6 a=1 b=7 nj=28 L=2 x0=0.9 t=0.1 rec=1 flux=1 n=50
+rotated_8_muscl_hlle_100 | rotated | case=tube Ms=6 a=1 b=7 nj=49 L=2 x0=0.9 t=0.1 rec=1 flux=1 n=100
+rotated_8_muscl_hlle_200 | rotated | case=tube Ms=6 a=1 b=7 nj=98 L=2 x0=0.9 t=0.1 rec=1 flux=1 n=200
+rotated_8_muscl_hllc_50 | rotated | case=tube Ms=6 a=1 b=7 nj=28 L=2 x0=0.9 t=0.1 rec=1 flux=0 n=50
+rotated_8_muscl_hllc_100 | rotated | case=tube Ms=6 a=1 b=7 nj=49 L=2 x0=0.9 t=0.1 rec=1 flux=0 n=100
+rotated_8_muscl_hllc_200 | rotated | case=tube Ms=6 a=1 b=7 nj=98 L=2 x0=0.9 t=0.1 rec=1 flux=0 n=200
+rotated_8_wenoz_hlle_50 | rotated | case=tube Ms=6 a=1 b=7 nj=28 L=2 x0=0.9 t=0.1 rec=3 flux=1 n=50
+rotated_8_wenoz_hlle_100 | rotated | case=tube Ms=6 a=1 b=7 nj=49 L=2 x0=0.9 t=0.1 rec=3 flux=1 n=100
+rotated_8_wenoz_hlle_200 | rotated | case=tube Ms=6 a=1 b=7 nj=98 L=2 x0=0.9 t=0.1 rec=3 flux=1 n=200
+rotated_8_wenoz_hllc_50 | rotated | case=tube Ms=6 a=1 b=7 nj=28 L=2 x0=0.9 t=0.1 rec=3 flux=0 n=50
+rotated_8_wenoz_hllc_100 | rotated | case=tube Ms=6 a=1 b=7 nj=49 L=2 x0=0.9 t=0.1 rec=3 flux=0 n=100
+rotated_8_wenoz_hllc_200 | rotated | case=tube Ms=6 a=1 b=7 nj=98 L=2 x0=0.9 t=0.1 rec=3 flux=0 n=200
+rotated_8_teno_hlle_50 | rotated | case=tube Ms=6 a=1 b=7 nj=28 L=2 x0=0.9 t=0.1 rec=4 flux=1 n=50
+rotated_8_teno_hlle_100 | rotated | case=tube Ms=6 a=1 b=7 nj=49 L=2 x0=0.9 t=0.1 rec=4 flux=1 n=100
+rotated_8_teno_hlle_200 | rotated | case=tube Ms=6 a=1 b=7 nj=98 L=2 x0=0.9 t=0.1 rec=4 flux=1 n=200
+rotated_8_teno_hllc_50 | rotated | case=tube Ms=6 a=1 b=7 nj=28 L=2 x0=0.9 t=0.1 rec=4 flux=0 n=50
+rotated_8_teno_hllc_100 | rotated | case=tube Ms=6 a=1 b=7 nj=49 L=2 x0=0.9 t=0.1 rec=4 flux=0 n=100
+rotated_8_teno_hllc_200 | rotated | case=tube Ms=6 a=1 b=7 nj=98 L=2 x0=0.9 t=0.1 rec=4 flux=0 n=200
+rotated_18_first_hlle_50 | rotated | case=tube Ms=6 a=1 b=3 nj=24 L=2 x0=0.9 t=0.1 rec=0 flux=1 n=50
+rotated_18_first_hlle_100 | rotated | case=tube Ms=6 a=1 b=3 nj=51 L=2 x0=0.9 t=0.1 rec=0 flux=1 n=100
+rotated_18_first_hlle_200 | rotated | case=tube Ms=6 a=1 b=3 nj=99 L=2 x0=0.9 t=0.1 rec=0 flux=1 n=200
+rotated_18_first_hllc_50 | rotated | case=tube Ms=6 a=1 b=3 nj=24 L=2 x0=0.9 t=0.1 rec=0 flux=0 n=50
+rotated_18_first_hllc_100 | rotated | case=tube Ms=6 a=1 b=3 nj=51 L=2 x0=0.9 t=0.1 rec=0 flux=0 n=100
+rotated_18_first_hllc_200 | rotated | case=tube Ms=6 a=1 b=3 nj=99 L=2 x0=0.9 t=0.1 rec=0 flux=0 n=200
+rotated_18_muscl_hlle_50 | rotated | case=tube Ms=6 a=1 b=3 nj=24 L=2 x0=0.9 t=0.1 rec=1 flux=1 n=50
+rotated_18_muscl_hlle_100 | rotated | case=tube Ms=6 a=1 b=3 nj=51 L=2 x0=0.9 t=0.1 rec=1 flux=1 n=100
+rotated_18_muscl_hlle_200 | rotated | case=tube Ms=6 a=1 b=3 nj=99 L=2 x0=0.9 t=0.1 rec=1 flux=1 n=200
+rotated_18_muscl_hllc_50 | rotated | case=tube Ms=6 a=1 b=3 nj=24 L=2 x0=0.9 t=0.1 rec=1 flux=0 n=50
+rotated_18_muscl_hllc_100 | rotated | case=tube Ms=6 a=1 b=3 nj=51 L=2 x0=0.9 t=0.1 rec=1 flux=0 n=100
+rotated_18_muscl_hllc_200 | rotated | case=tube Ms=6 a=1 b=3 nj=99 L=2 x0=0.9 t=0.1 rec=1 flux=0 n=200
+rotated_18_wenoz_hlle_50 | rotated | case=tube Ms=6 a=1 b=3 nj=24 L=2 x0=0.9 t=0.1 rec=3 flux=1 n=50
+rotated_18_wenoz_hlle_100 | rotated | case=tube Ms=6 a=1 b=3 nj=51 L=2 x0=0.9 t=0.1 rec=3 flux=1 n=100
+rotated_18_wenoz_hlle_200 | rotated | case=tube Ms=6 a=1 b=3 nj=99 L=2 x0=0.9 t=0.1 rec=3 flux=1 n=200
+rotated_18_wenoz_hllc_50 | rotated | case=tube Ms=6 a=1 b=3 nj=24 L=2 x0=0.9 t=0.1 rec=3 flux=0 n=50
+rotated_18_wenoz_hllc_100 | rotated | case=tube Ms=6 a=1 b=3 nj=51 L=2 x0=0.9 t=0.1 rec=3 flux=0 n=100
+rotated_18_wenoz_hllc_200 | rotated | case=tube Ms=6 a=1 b=3 nj=99 L=2 x0=0.9 t=0.1 rec=3 flux=0 n=200
+rotated_18_teno_hlle_50 | rotated | case=tube Ms=6 a=1 b=3 nj=24 L=2 x0=0.9 t=0.1 rec=4 flux=1 n=50
+rotated_18_teno_hlle_100 | rotated | case=tube Ms=6 a=1 b=3 nj=51 L=2 x0=0.9 t=0.1 rec=4 flux=1 n=100
+rotated_18_teno_hlle_200 | rotated | case=tube Ms=6 a=1 b=3 nj=99 L=2 x0=0.9 t=0.1 rec=4 flux=1 n=200
+rotated_18_teno_hllc_50 | rotated | case=tube Ms=6 a=1 b=3 nj=24 L=2 x0=0.9 t=0.1 rec=4 flux=0 n=50
+rotated_18_teno_hllc_100 | rotated | case=tube Ms=6 a=1 b=3 nj=51 L=2 x0=0.9 t=0.1 rec=4 flux=0 n=100
+rotated_18_teno_hllc_200 | rotated | case=tube Ms=6 a=1 b=3 nj=99 L=2 x0=0.9 t=0.1 rec=4 flux=0 n=200
+rotated_27_first_hlle_50 | rotated | case=tube Ms=6 a=1 b=2 nj=24 L=2 x0=0.9 t=0.1 rec=0 flux=1 n=50
+rotated_27_first_hlle_100 | rotated | case=tube Ms=6 a=1 b=2 nj=50 L=2 x0=0.9 t=0.1 rec=0 flux=1 n=100
+rotated_27_first_hlle_200 | rotated | case=tube Ms=6 a=1 b=2 nj=100 L=2 x0=0.9 t=0.1 rec=0 flux=1 n=200
+rotated_27_first_hllc_50 | rotated | case=tube Ms=6 a=1 b=2 nj=24 L=2 x0=0.9 t=0.1 rec=0 flux=0 n=50
+rotated_27_first_hllc_100 | rotated | case=tube Ms=6 a=1 b=2 nj=50 L=2 x0=0.9 t=0.1 rec=0 flux=0 n=100
+rotated_27_first_hllc_200 | rotated | case=tube Ms=6 a=1 b=2 nj=100 L=2 x0=0.9 t=0.1 rec=0 flux=0 n=200
+rotated_27_muscl_hlle_50 | rotated | case=tube Ms=6 a=1 b=2 nj=24 L=2 x0=0.9 t=0.1 rec=1 flux=1 n=50
+rotated_27_muscl_hlle_100 | rotated | case=tube Ms=6 a=1 b=2 nj=50 L=2 x0=0.9 t=0.1 rec=1 flux=1 n=100
+rotated_27_muscl_hlle_200 | rotated | case=tube Ms=6 a=1 b=2 nj=100 L=2 x0=0.9 t=0.1 rec=1 flux=1 n=200
+rotated_27_muscl_hllc_50 | rotated | case=tube Ms=6 a=1 b=2 nj=24 L=2 x0=0.9 t=0.1 rec=1 flux=0 n=50
+rotated_27_muscl_hllc_100 | rotated | case=tube Ms=6 a=1 b=2 nj=50 L=2 x0=0.9 t=0.1 rec=1 flux=0 n=100
+rotated_27_muscl_hllc_200 | rotated | case=tube Ms=6 a=1 b=2 nj=100 L=2 x0=0.9 t=0.1 rec=1 flux=0 n=200
+rotated_27_wenoz_hlle_50 | rotated | case=tube Ms=6 a=1 b=2 nj=24 L=2 x0=0.9 t=0.1 rec=3 flux=1 n=50
+rotated_27_wenoz_hlle_100 | rotated | case=tube Ms=6 a=1 b=2 nj=50 L=2 x0=0.9 t=0.1 rec=3 flux=1 n=100
+rotated_27_wenoz_hlle_200 | rotated | case=tube Ms=6 a=1 b=2 nj=100 L=2 x0=0.9 t=0.1 rec=3 flux=1 n=200
+rotated_27_wenoz_hllc_50 | rotated | case=tube Ms=6 a=1 b=2 nj=24 L=2 x0=0.9 t=0.1 rec=3 flux=0 n=50
+rotated_27_wenoz_hllc_100 | rotated | case=tube Ms=6 a=1 b=2 nj=50 L=2 x0=0.9 t=0.1 rec=3 flux=0 n=100
+rotated_27_wenoz_hllc_200 | rotated | case=tube Ms=6 a=1 b=2 nj=100 L=2 x0=0.9 t=0.1 rec=3 flux=0 n=200
+rotated_27_teno_hlle_50 | rotated | case=tube Ms=6 a=1 b=2 nj=24 L=2 x0=0.9 t=0.1 rec=4 flux=1 n=50
+rotated_27_teno_hlle_100 | rotated | case=tube Ms=6 a=1 b=2 nj=50 L=2 x0=0.9 t=0.1 rec=4 flux=1 n=100
+rotated_27_teno_hlle_200 | rotated | case=tube Ms=6 a=1 b=2 nj=100 L=2 x0=0.9 t=0.1 rec=4 flux=1 n=200
+rotated_27_teno_hllc_50 | rotated | case=tube Ms=6 a=1 b=2 nj=24 L=2 x0=0.9 t=0.1 rec=4 flux=0 n=50
+rotated_27_teno_hllc_100 | rotated | case=tube Ms=6 a=1 b=2 nj=50 L=2 x0=0.9 t=0.1 rec=4 flux=0 n=100
+rotated_27_teno_hllc_200 | rotated | case=tube Ms=6 a=1 b=2 nj=100 L=2 x0=0.9 t=0.1 rec=4 flux=0 n=200
+rotated_45_first_hlle_50 | rotated | case=tube Ms=6 a=1 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=0 flux=1 n=50
+rotated_45_first_hlle_100 | rotated | case=tube Ms=6 a=1 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=0 flux=1 n=100
+rotated_45_first_hlle_200 | rotated | case=tube Ms=6 a=1 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=0 flux=1 n=200
+rotated_45_first_hllc_50 | rotated | case=tube Ms=6 a=1 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=0 flux=0 n=50
+rotated_45_first_hllc_100 | rotated | case=tube Ms=6 a=1 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=0 flux=0 n=100
+rotated_45_first_hllc_200 | rotated | case=tube Ms=6 a=1 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=0 flux=0 n=200
+rotated_45_muscl_hlle_50 | rotated | case=tube Ms=6 a=1 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=1 flux=1 n=50
+rotated_45_muscl_hlle_100 | rotated | case=tube Ms=6 a=1 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=1 flux=1 n=100
+rotated_45_muscl_hlle_200 | rotated | case=tube Ms=6 a=1 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=1 flux=1 n=200
+rotated_45_muscl_hllc_50 | rotated | case=tube Ms=6 a=1 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=1 flux=0 n=50
+rotated_45_muscl_hllc_100 | rotated | case=tube Ms=6 a=1 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=1 flux=0 n=100
+rotated_45_muscl_hllc_200 | rotated | case=tube Ms=6 a=1 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=1 flux=0 n=200
+rotated_45_wenoz_hlle_50 | rotated | case=tube Ms=6 a=1 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=3 flux=1 n=50
+rotated_45_wenoz_hlle_100 | rotated | case=tube Ms=6 a=1 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=3 flux=1 n=100
+rotated_45_wenoz_hlle_200 | rotated | case=tube Ms=6 a=1 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=3 flux=1 n=200
+rotated_45_wenoz_hllc_50 | rotated | case=tube Ms=6 a=1 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=3 flux=0 n=50
+rotated_45_wenoz_hllc_100 | rotated | case=tube Ms=6 a=1 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=3 flux=0 n=100
+rotated_45_wenoz_hllc_200 | rotated | case=tube Ms=6 a=1 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=3 flux=0 n=200
+rotated_45_teno_hlle_50 | rotated | case=tube Ms=6 a=1 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=4 flux=1 n=50
+rotated_45_teno_hlle_100 | rotated | case=tube Ms=6 a=1 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=4 flux=1 n=100
+rotated_45_teno_hlle_200 | rotated | case=tube Ms=6 a=1 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=4 flux=1 n=200
+rotated_45_teno_hllc_50 | rotated | case=tube Ms=6 a=1 b=1 nj=25 L=2 x0=0.9 t=0.1 rec=4 flux=0 n=50
+rotated_45_teno_hllc_100 | rotated | case=tube Ms=6 a=1 b=1 nj=50 L=2 x0=0.9 t=0.1 rec=4 flux=0 n=100
+rotated_45_teno_hllc_200 | rotated | case=tube Ms=6 a=1 b=1 nj=100 L=2 x0=0.9 t=0.1 rec=4 flux=0 n=200
+rotsod_0_muscl_hllc_100 | rotsod | case=tube a=0 b=1 nj=50 L=2 x0=1.2 t=0.2 rec=1 flux=0 n=100 ns=1
+rotsod_0_muscl_hllc_200 | rotsod | case=tube a=0 b=1 nj=100 L=2 x0=1.2 t=0.2 rec=1 flux=0 n=200 ns=1
+rotsod_0_teno_hllc_100 | rotsod | case=tube a=0 b=1 nj=50 L=2 x0=1.2 t=0.2 rec=4 flux=0 n=100 ns=1
+rotsod_0_teno_hllc_200 | rotsod | case=tube a=0 b=1 nj=100 L=2 x0=1.2 t=0.2 rec=4 flux=0 n=200 ns=1
+rotsod_8_muscl_hllc_100 | rotsod | case=tube a=1 b=7 nj=49 L=2 x0=1.2 t=0.2 rec=1 flux=0 n=100 ns=1
+rotsod_8_muscl_hllc_200 | rotsod | case=tube a=1 b=7 nj=98 L=2 x0=1.2 t=0.2 rec=1 flux=0 n=200 ns=1
+rotsod_8_teno_hllc_100 | rotsod | case=tube a=1 b=7 nj=49 L=2 x0=1.2 t=0.2 rec=4 flux=0 n=100 ns=1
+rotsod_8_teno_hllc_200 | rotsod | case=tube a=1 b=7 nj=98 L=2 x0=1.2 t=0.2 rec=4 flux=0 n=200 ns=1
+rotsod_18_muscl_hllc_100 | rotsod | case=tube a=1 b=3 nj=51 L=2 x0=1.2 t=0.2 rec=1 flux=0 n=100 ns=1
+rotsod_18_muscl_hllc_200 | rotsod | case=tube a=1 b=3 nj=99 L=2 x0=1.2 t=0.2 rec=1 flux=0 n=200 ns=1
+rotsod_18_teno_hllc_100 | rotsod | case=tube a=1 b=3 nj=51 L=2 x0=1.2 t=0.2 rec=4 flux=0 n=100 ns=1
+rotsod_18_teno_hllc_200 | rotsod | case=tube a=1 b=3 nj=99 L=2 x0=1.2 t=0.2 rec=4 flux=0 n=200 ns=1
+rotsod_27_muscl_hllc_100 | rotsod | case=tube a=1 b=2 nj=50 L=2 x0=1.2 t=0.2 rec=1 flux=0 n=100 ns=1
+rotsod_27_muscl_hllc_200 | rotsod | case=tube a=1 b=2 nj=100 L=2 x0=1.2 t=0.2 rec=1 flux=0 n=200 ns=1
+rotsod_27_teno_hllc_100 | rotsod | case=tube a=1 b=2 nj=50 L=2 x0=1.2 t=0.2 rec=4 flux=0 n=100 ns=1
+rotsod_27_teno_hllc_200 | rotsod | case=tube a=1 b=2 nj=100 L=2 x0=1.2 t=0.2 rec=4 flux=0 n=200 ns=1
+rotsod_45_muscl_hllc_100 | rotsod | case=tube a=1 b=1 nj=50 L=2 x0=1.2 t=0.2 rec=1 flux=0 n=100 ns=1
+rotsod_45_muscl_hllc_200 | rotsod | case=tube a=1 b=1 nj=100 L=2 x0=1.2 t=0.2 rec=1 flux=0 n=200 ns=1
+rotsod_45_teno_hllc_100 | rotsod | case=tube a=1 b=1 nj=50 L=2 x0=1.2 t=0.2 rec=4 flux=0 n=100 ns=1
+rotsod_45_teno_hllc_200 | rotsod | case=tube a=1 b=1 nj=100 L=2 x0=1.2 t=0.2 rec=4 flux=0 n=200 ns=1
+oddeven_0_first_hlle | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=0 flux=1 n=100
+oddeven_0_first_hllc | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=0 flux=0 n=100
+oddeven_0_muscl_hlle | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=1 flux=1 n=100
+oddeven_0_muscl_hllc | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=1 flux=0 n=100
+oddeven_0_wenoz_hlle | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=3 flux=1 n=100
+oddeven_0_wenoz_hllc | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=3 flux=0 n=100
+oddeven_0_teno_hlle | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=4 flux=1 n=100
+oddeven_0_teno_hllc | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=4 flux=0 n=100
+oddeven_8_first_hlle | oddeven | case=tube Ms=6 a=1 b=7 nj=28 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=0 flux=1 n=100
+oddeven_8_first_hllc | oddeven | case=tube Ms=6 a=1 b=7 nj=28 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=0 flux=0 n=100
+oddeven_8_muscl_hlle | oddeven | case=tube Ms=6 a=1 b=7 nj=28 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=1 flux=1 n=100
+oddeven_8_muscl_hllc | oddeven | case=tube Ms=6 a=1 b=7 nj=28 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=1 flux=0 n=100
+oddeven_8_wenoz_hlle | oddeven | case=tube Ms=6 a=1 b=7 nj=28 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=3 flux=1 n=100
+oddeven_8_wenoz_hllc | oddeven | case=tube Ms=6 a=1 b=7 nj=28 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=3 flux=0 n=100
+oddeven_8_teno_hlle | oddeven | case=tube Ms=6 a=1 b=7 nj=28 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=4 flux=1 n=100
+oddeven_8_teno_hllc | oddeven | case=tube Ms=6 a=1 b=7 nj=28 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=4 flux=0 n=100
+oddeven_45_first_hlle | oddeven | case=tube Ms=6 a=1 b=1 nj=24 L=13 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=0 flux=1 n=100
+oddeven_45_first_hllc | oddeven | case=tube Ms=6 a=1 b=1 nj=24 L=13 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=0 flux=0 n=100
+oddeven_45_muscl_hlle | oddeven | case=tube Ms=6 a=1 b=1 nj=24 L=13 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=1 flux=1 n=100
+oddeven_45_muscl_hllc | oddeven | case=tube Ms=6 a=1 b=1 nj=24 L=13 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=1 flux=0 n=100
+oddeven_45_wenoz_hlle | oddeven | case=tube Ms=6 a=1 b=1 nj=24 L=13 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=3 flux=1 n=100
+oddeven_45_wenoz_hllc | oddeven | case=tube Ms=6 a=1 b=1 nj=24 L=13 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=3 flux=0 n=100
+oddeven_45_teno_hlle | oddeven | case=tube Ms=6 a=1 b=1 nj=24 L=13 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=4 flux=1 n=100
+oddeven_45_teno_hllc | oddeven | case=tube Ms=6 a=1 b=1 nj=24 L=13 x0=0.5 t=1.416667 from=0 ns=20 noise=0.001 rec=4 flux=0 n=100
+oddeven_0_first_hllc_weak | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.00001 rec=0 flux=0 n=100
+oddeven_0_first_hllc_none | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0 rec=0 flux=0 n=100
+oddeven_0_muscl_hllc_weak | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.00001 rec=1 flux=0 n=100
+oddeven_0_muscl_hllc_none | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0 rec=1 flux=0 n=100
+oddeven_0_teno_hllc_weak | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.00001 rec=4 flux=0 n=100
+oddeven_0_teno_hllc_none | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0 rec=4 flux=0 n=100
