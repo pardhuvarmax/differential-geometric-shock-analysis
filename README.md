@@ -13,7 +13,7 @@ This repository holds a two-dimensional finite-volume solver in which **reconstr
 ## Main findings
 
 1. **A captured bow shock is bent by the grid.** Where the shock crosses the grid lines at an angle it is pushed outward, 15 times further at 55° than at the nose. That makes the computed shock 2 to 7% too flat at the nose, at every Mach number from 4 to 20.
-2. **A grid that follows the shock removes most of it.** With the same cells and schemes, the curvature error within 45° of the nose falls from 5 to 10% to between 0.1 and 1%. The shock does not simply copy the grid: on grids made for the wrong front it still goes to nearly the right place.
+2. **A grid that follows the shock removes most of it.** That alignment reduces the error of the *flow* is [known](#relation-to-earlier-work); here it is the shape of the shock. With the same cells and schemes, the curvature error within 45° of the nose falls from 5 to 10% to between 0.1 and 1%. The shock does not simply copy the grid: on grids made for the wrong front it still goes to nearly the right place.
 3. **Higher order pays only after that.** On the polar grid TENO is no better than MUSCL. On a grid that follows the shock it cuts the nose error from about 1% to 0.1 to 0.2% at Mach 4, 6 and 10. At Mach 20 it has no clear advantage.
 4. **The flux comes next.** On the polar grid at Mach 6, the curvature error near the nose with HLLC is 1.7 to 3 times that with HLLE, for both reconstructions and both locators. Its stand-off error is 3 to 6 times larger.
 5. **HLLC wrinkles a shock that lies along the grid, and a small turn stops it.** A plane Mach 6 shock with 0.1% noise ahead of it grows ripples of 0.2 to 2.8 cells. Turned by 8° it keeps its ripple below 0.05 cells. HLLE never wrinkles. So a grid that follows the shock calls for a flux like HLLE: with HLLC the nose curvature becomes erratic.
@@ -354,10 +354,28 @@ Both locators give the same picture ([table](data/tables/alignment.txt)). What r
 
 This is a first search, not a complete review.
 
-- **Known:** captured shocks in two dimensions are first-order accurate whatever the design order of the scheme (Carpenter and Casper, on a cylinder). Grids aligned with the bow shock are standard advice for hypersonic flow, above all for surface heating. Shock fitting and shock tracking recover high order by aligning the mesh exactly.
-- **Known:** a shock position from conserved quantities. Harten used it for subcell resolution and Zaide and Roe for the position of a stationary shock. They also show its limit: different conserved variables give slightly different positions. What is done here is to use it, with a fitted flow behind the shock, to measure curvature.
-- **Closest:** Yamaleev and Carpenter adapted grids to a captured cylinder bow shock and found a gain for a fourth-order scheme but not for a second-order one. Their measure was the error of the solution, as far as the abstract tells; the full paper still has to be compared. Fukushima (2026) extracts shock strength from captured shocks, without curvature or a study of alignment.
-- **Not found so far:** the error in the *curvature* of a captured bow shock measured against a shock-fitted one and traced to the angle between shock and grid, with reconstruction and flux varied separately.
+**The two closest studies** use the same problem as here, a cylinder with a bow shock measured against a shock-fitted solution:
+
+- **Carpenter and Casper (1997, 1999)** showed at Mach 2 to 3 that captured shocks in two dimensions are first-order accurate whatever the design order of the scheme, on uniform grids that the shock cuts across. High order came back when the shock was placed exactly on a cell interface. They argued that a grid aligned with the shock could recover it.
+- **Yamaleev and Carpenter (2002)** built grids aligned with the exact bow shock at Mach 3, and compared them with a grid of circular arcs, which is the polar grid of this page. With a second-order scheme the pressure error on the finest circular grid was about ten times larger. They also note that in practice the position of the shock is not known in advance.
+
+**So it is not new** that a grid aligned with the bow shock reduces the error, or that high order depends on alignment. Both studies measured errors of the flow: pressure, density and wall velocity. Neither measured the shape of the shock.
+
+**What this repository adds to them,** as far as the search goes:
+
+| | Yamaleev and Carpenter | here |
+|---|---|---|
+| Quantity | pressure on the wall, near the body and along the axis | position and curvature of the shock |
+| Mach number | 3 | 4, 6, 10, 20 |
+| Flux | Lax-Friedrichs | HLLC and HLLE |
+| Schemes on both grids | second order | MUSCL and TENO5 |
+| Grids | aligned with the exact shock, circular | the same, and grids made for a wrong front or for the front of a first run |
+
+**Other known results used here**
+
+- A shock position from conserved quantities. Harten used it for subcell resolution and Zaide and Roe for the position of a stationary shock. They also show its limit: different conserved variables give slightly different positions. What is done here is to use it, with a fitted flow behind the shock, to measure curvature.
+- Grids aligned with the bow shock are standard advice for hypersonic flow, above all for surface heating. Shock fitting and shock tracking recover high order by aligning the mesh exactly.
+- Fukushima (2026) extracts shock strength from captured shocks, without curvature or a study of alignment.
 
 ## Verification
 
@@ -448,11 +466,11 @@ python3 python/cylinder.py                                 # figures and table o
 
 ## Next steps
 
-1. Iterate the self-made front, with smoothing, until the grid and the shock agree. Aim: the accuracy of the exact front without knowing it.
+1. Iterate the self-made front, with smoothing, until the grid and the shock agree. Aim: the accuracy of the exact front without knowing it, the practical problem that Yamaleev and Carpenter point out.
 2. Refine the following grid, to see whether the curvature converges faster than first order there.
 3. A second body shape, and a cross-check with a second code.
 4. Explain the last 1% of MUSCL at the nose, the scatter of TENO at Mach 20, and the two-crossing wavelength on the ramp.
-5. Read Yamaleev and Carpenter in full and extend the literature search before claiming novelty.
+5. Extend the literature search before claiming novelty.
 6. The rest of the proposal: T4, T7 and T8, the carbuncle index built on the ripple measure, and the check of curved-shock theory.
 
 The full plan is in the [proposal](proposal/Differential_Geometric_Shock_Analysis_Research_Proposal.pdf). It was written before these runs and uses Billig's correlation as a rough reference; the shock-fitted flow has since replaced it.
@@ -472,8 +490,8 @@ Main sources:
 - J. J. Quirk, *A contribution to the great Riemann solver debate*, Int. J. Numer. Methods Fluids 18, 1994. Odd-even decoupling.
 - L. Fu, X. Y. Hu and N. A. Adams, *A family of high-order targeted ENO schemes for compressible-fluid simulations*, J. Comput. Phys. 305, 2016. TENO.
 
-- M. H. Carpenter and J. H. Casper, *Accuracy of shock capturing in two spatial dimensions*, AIAA J. 37, 1999.
-- N. K. Yamaleev and M. H. Carpenter, *On accuracy of adaptive grid methods for captured shocks*, J. Comput. Phys. 181, 2002.
+- M. H. Carpenter and J. Casper, *The accuracy of shock capturing in two spatial dimensions*, AIAA Paper 97-2107, 1997; AIAA J. 37(9), 1072-1079, 1999. The 1997 text is free in a [NASA report](https://ntrs.nasa.gov/citations/19970022172).
+- N. K. Yamaleev and M. H. Carpenter, *On accuracy of adaptive grid methods for captured shocks*, J. Comput. Phys. 181, 280-316, 2002. Free as NASA/TM-2002-211415.
 - A. Harten, *ENO schemes with subcell resolution*, ICASE Report 87-56, 1987.
 - D. W. Zaide and P. L. Roe, *Shock capturing anomalies and the jump conditions in one dimension*, AIAA paper, 2011.
 - G. Fukushima, *Extraction of shock properties from numerically smeared shocks in structured-grid finite-volume solutions*, Shock Waves 36, 2026.
