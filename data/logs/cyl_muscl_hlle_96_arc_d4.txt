@@ -1,0 +1,1 @@
+cyl_muscl_hlle_96_arc_d4 it=20000 residual=2.599e-01 fallbacks=0 snapshots=10 cells=23040 Mcellstage/s=5.39

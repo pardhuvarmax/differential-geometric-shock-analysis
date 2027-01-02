@@ -406,3 +406,89 @@ oddeven_0_muscl_hllc_weak | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t
 oddeven_0_muscl_hllc_none | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0 rec=1 flux=0 n=100
 oddeven_0_teno_hllc_weak | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0.00001 rec=4 flux=0 n=100
 oddeven_0_teno_hllc_none | oddeven | case=tube Ms=6 a=0 b=1 nj=24 L=10 x0=0.5 t=1.416667 from=0 ns=20 noise=0 rec=4 flux=0 n=100
+cyl_muscl_hlle_48_fit | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_6.txt
+cyl_teno_hlle_48_fit | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_6.txt
+cyl_muscl_hlle_48_fit_d2 | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_6.txt off=0.25
+cyl_teno_hlle_48_fit_d2 | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_6.txt off=0.25
+cyl_muscl_hlle_48_fit_d4 | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_6.txt off=0.5
+cyl_teno_hlle_48_fit_d4 | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_6.txt off=0.5
+cyl_muscl_hlle_48_fit_d6 | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_6.txt off=0.75
+cyl_teno_hlle_48_fit_d6 | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_6.txt off=0.75
+cyl_muscl_hllc_48_fit | align | case=cyl rec=1 flux=0 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_6.txt
+cyl_muscl_hllc_48_fit_d2 | align | case=cyl rec=1 flux=0 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_6.txt off=0.25
+cyl_muscl_hllc_48_fit_d4 | align | case=cyl rec=1 flux=0 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_6.txt off=0.5
+cyl_muscl_hllc_48_fit_d6 | align | case=cyl rec=1 flux=0 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_6.txt off=0.75
+cyl_muscl_hlle_96_arc | align | case=cyl rec=1 flux=1 n=96 nj=240 it=20000 tol=1e-6
+cyl_muscl_hlle_96_arc_d2 | align | case=cyl rec=1 flux=1 n=96 nj=240 it=20000 tol=1e-6 off=0.25
+cyl_muscl_hlle_96_arc_d4 | align | case=cyl rec=1 flux=1 n=96 nj=240 it=20000 tol=1e-6 off=0.5
+cyl_muscl_hlle_96_arc_d6 | align | case=cyl rec=1 flux=1 n=96 nj=240 it=20000 tol=1e-6 off=0.75
+cyl_muscl_hlle_48_rad | align | case=cyl rec=1 flux=1 n=48 nj=480 it=25000 tol=1e-6
+cyl_muscl_hlle_48_rad_d2 | align | case=cyl rec=1 flux=1 n=48 nj=480 it=25000 tol=1e-6 off=0.25
+cyl_muscl_hlle_48_rad_d4 | align | case=cyl rec=1 flux=1 n=48 nj=480 it=25000 tol=1e-6 off=0.5
+cyl_muscl_hlle_48_rad_d6 | align | case=cyl rec=1 flux=1 n=48 nj=480 it=25000 tol=1e-6 off=0.75
+cyl_muscl_hlle_48_w4 | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_4.txt
+cyl_muscl_hlle_48_w10 | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_10.txt
+cyl_muscl_hlle_48_self | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_6_from_muscl.txt
+cyl_teno_hlle_48_w4 | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_4.txt
+cyl_teno_hlle_48_w10 | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_10.txt
+cyl_teno_hlle_48_self | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_6_from_teno.txt
+cyl_muscl_hlle_48_w4_d2 | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_4.txt off=0.25
+cyl_muscl_hlle_48_w10_d2 | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_10.txt off=0.25
+cyl_muscl_hlle_48_self_d2 | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_6_from_muscl.txt off=0.25
+cyl_teno_hlle_48_w4_d2 | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_4.txt off=0.25
+cyl_teno_hlle_48_w10_d2 | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_10.txt off=0.25
+cyl_teno_hlle_48_self_d2 | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_6_from_teno.txt off=0.25
+cyl_muscl_hlle_48_w4_d4 | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_4.txt off=0.5
+cyl_muscl_hlle_48_w10_d4 | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_10.txt off=0.5
+cyl_muscl_hlle_48_self_d4 | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_6_from_muscl.txt off=0.5
+cyl_teno_hlle_48_w4_d4 | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_4.txt off=0.5
+cyl_teno_hlle_48_w10_d4 | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_10.txt off=0.5
+cyl_teno_hlle_48_self_d4 | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_6_from_teno.txt off=0.5
+cyl_muscl_hlle_48_w4_d6 | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_4.txt off=0.75
+cyl_muscl_hlle_48_w10_d6 | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_10.txt off=0.75
+cyl_muscl_hlle_48_self_d6 | align | case=cyl rec=1 flux=1 n=48 nj=240 it=20000 tol=1e-6 shape=data/reference/front_6_from_muscl.txt off=0.75
+cyl_teno_hlle_48_w4_d6 | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_4.txt off=0.75
+cyl_teno_hlle_48_w10_d6 | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_10.txt off=0.75
+cyl_teno_hlle_48_self_d6 | align | case=cyl rec=4 flux=1 n=48 nj=240 it=12000 tol=1e-6 shape=data/reference/front_6_from_teno.txt off=0.75
+cyl_muscl_hlle_48_fit_M4 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=4 shape=data/reference/front_4.txt
+cyl_muscl_hlle_48_fit_M10 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=10 shape=data/reference/front_10.txt
+cyl_muscl_hlle_48_fit_M20 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=20 shape=data/reference/front_20.txt
+cyl_teno_hlle_48_fit_M4 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=4 shape=data/reference/front_4.txt
+cyl_teno_hlle_48_fit_M10 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=10 shape=data/reference/front_10.txt
+cyl_teno_hlle_48_fit_M20 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=20 shape=data/reference/front_20.txt
+cyl_muscl_hlle_48_fit_d2_M4 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=4 shape=data/reference/front_4.txt off=0.25
+cyl_muscl_hlle_48_d2_M4 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=4 off=0.25
+cyl_muscl_hlle_48_fit_d2_M10 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=10 shape=data/reference/front_10.txt off=0.25
+cyl_muscl_hlle_48_d2_M10 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=10 off=0.25
+cyl_muscl_hlle_48_fit_d2_M20 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=20 shape=data/reference/front_20.txt off=0.25
+cyl_muscl_hlle_48_d2_M20 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=20 off=0.25
+cyl_teno_hlle_48_fit_d2_M4 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=4 shape=data/reference/front_4.txt off=0.25
+cyl_teno_hlle_48_d2_M4 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=4 off=0.25
+cyl_teno_hlle_48_fit_d2_M10 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=10 shape=data/reference/front_10.txt off=0.25
+cyl_teno_hlle_48_d2_M10 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=10 off=0.25
+cyl_teno_hlle_48_fit_d2_M20 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=20 shape=data/reference/front_20.txt off=0.25
+cyl_teno_hlle_48_d2_M20 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=20 off=0.25
+cyl_muscl_hlle_48_fit_d4_M4 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=4 shape=data/reference/front_4.txt off=0.5
+cyl_muscl_hlle_48_d4_M4 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=4 off=0.5
+cyl_muscl_hlle_48_fit_d4_M10 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=10 shape=data/reference/front_10.txt off=0.5
+cyl_muscl_hlle_48_d4_M10 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=10 off=0.5
+cyl_muscl_hlle_48_fit_d4_M20 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=20 shape=data/reference/front_20.txt off=0.5
+cyl_muscl_hlle_48_d4_M20 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=20 off=0.5
+cyl_teno_hlle_48_fit_d4_M4 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=4 shape=data/reference/front_4.txt off=0.5
+cyl_teno_hlle_48_d4_M4 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=4 off=0.5
+cyl_teno_hlle_48_fit_d4_M10 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=10 shape=data/reference/front_10.txt off=0.5
+cyl_teno_hlle_48_d4_M10 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=10 off=0.5
+cyl_teno_hlle_48_fit_d4_M20 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=20 shape=data/reference/front_20.txt off=0.5
+cyl_teno_hlle_48_d4_M20 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=20 off=0.5
+cyl_muscl_hlle_48_fit_d6_M4 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=4 shape=data/reference/front_4.txt off=0.75
+cyl_muscl_hlle_48_d6_M4 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=4 off=0.75
+cyl_muscl_hlle_48_fit_d6_M10 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=10 shape=data/reference/front_10.txt off=0.75
+cyl_muscl_hlle_48_d6_M10 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=10 off=0.75
+cyl_muscl_hlle_48_fit_d6_M20 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=20 shape=data/reference/front_20.txt off=0.75
+cyl_muscl_hlle_48_d6_M20 | alignmach | case=cyl rec=1 flux=1 n=48 it=20000 tol=1e-6 M=20 off=0.75
+cyl_teno_hlle_48_fit_d6_M4 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=4 shape=data/reference/front_4.txt off=0.75
+cyl_teno_hlle_48_d6_M4 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=4 off=0.75
+cyl_teno_hlle_48_fit_d6_M10 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=10 shape=data/reference/front_10.txt off=0.75
+cyl_teno_hlle_48_d6_M10 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=10 off=0.75
+cyl_teno_hlle_48_fit_d6_M20 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=20 shape=data/reference/front_20.txt off=0.75
+cyl_teno_hlle_48_d6_M20 | alignmach | case=cyl rec=4 flux=1 n=48 it=12000 tol=1e-6 M=20 off=0.75

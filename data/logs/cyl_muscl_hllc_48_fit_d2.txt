@@ -1,0 +1,1 @@
+cyl_muscl_hllc_48_fit_d2 it=12000 residual=2.944e-04 fallbacks=0 snapshots=10 cells=11520 Mcellstage/s=5.40

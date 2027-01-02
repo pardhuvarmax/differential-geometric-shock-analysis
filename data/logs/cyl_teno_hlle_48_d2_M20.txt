@@ -1,0 +1,1 @@
+cyl_teno_hlle_48_d2_M20 it=12000 residual=8.377e+00 fallbacks=156886 snapshots=10 cells=11520 Mcellstage/s=3.03

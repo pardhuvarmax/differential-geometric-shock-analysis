@@ -1,0 +1,1 @@
+cyl_muscl_hlle_48_fit_d4 it=18368 residual=9.998e-07 fallbacks=0 snapshots=0 cells=11520 Mcellstage/s=5.63
