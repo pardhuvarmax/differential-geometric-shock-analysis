@@ -89,6 +89,8 @@ make check      # rerun five cases and compare them byte for byte with the store
 make figures    # regenerate the figures and tables from the stored data (minutes)
 ```
 
+The analysis also exists in Julia, see [julia/README.md](julia/README.md).
+
 One case by hand, a Mach 6 cylinder with TENO and HLLC:
 
 ```bash
@@ -120,6 +122,7 @@ All options are listed at the top of `src/dgsa.cpp`.
 | `proposal/` | The research proposal (PDF). |
 | `docs/` | `data_format.md`: names, units, formats. `reproducibility.md`: what was rerun and how it compared. |
 | `tests/` | Automated checks. |
+| `julia/` | The whole analysis again in Julia, file by file, with its own tables, figures and checks ([README](julia/README.md)). |
 
 ## The solver
 
@@ -422,6 +425,8 @@ python3 scripts/run_cases.py --group wedge --jobs 2 --check
 python3 scripts/run_cases.py --all --jobs 2 --check        # everything, about eight core-hours
 python3 python/cylinder.py                                 # figures and table of one case
 ```
+
+The same in Julia: `make julia` for tables and figures, `make julia-test` for the checks. Its tables agree with Python's in every printed digit, apart from rounding noise and the error-function locator ([details](julia/README.md#agreement-with-python)).
 
 | Group | Runs | Purpose |
 |---|---|---|

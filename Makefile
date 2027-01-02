@@ -1,8 +1,9 @@
 CXX      ?= g++
 CXXFLAGS ?= -O3 -march=native -ffast-math -fno-finite-math-only -fopenmp
 PY       ?= python3
+JL       ?= julia --project=julia -t auto
 
-.PHONY: all test check figures tables reference clean
+.PHONY: all test check figures tables reference julia julia-test clean
 all: bin/dgsa
 
 bin/dgsa: src/dgsa.cpp
@@ -27,6 +28,14 @@ figures tables:       ## figures and the printed tables in data/tables/
 
 reference:            ## recompute the shock-fitted reference flows (two minutes)
 	$(PY) python/reference.py
+
+julia:                ## the same tables and figures in Julia, in julia/tables/ and julia/figures/
+	$(JL) -e 'using Pkg; Pkg.instantiate()'
+	$(JL) julia/scripts/analysis.jl
+
+julia-test: bin/dgsa  ## checks of the Julia version, and of its tables against Python's
+	$(JL) -e 'using Pkg; Pkg.instantiate()'
+	$(JL) julia/test/runtests.jl
 
 clean:
 	rm -rf bin data/rerun_check python/__pycache__ tests/__pycache__ .pytest_cache
