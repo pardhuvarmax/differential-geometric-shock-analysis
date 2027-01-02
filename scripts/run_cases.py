@@ -41,6 +41,7 @@ def main():
     a.add_argument("--jobs", type=int, default=1, help="cases at a time, each on one thread")
     a.add_argument("--out", default=os.path.join(ROOT, "data", "rerun"))
     o = a.parse_args()
+    o.out = os.path.abspath(o.out)
     cases = read_cases()
     if o.list:
         for g, n in collections.Counter(c[0] for c in cases.values()).items():
@@ -59,7 +60,7 @@ def main():
         stem = os.path.join(o.out, name)
         if os.path.exists(stem + ".txt"):
             return
-        r = subprocess.run([SOLVER] + cases[name][1] + [f"out={stem}"], env=env, capture_output=True, text=True)
+        r = subprocess.run([SOLVER] + cases[name][1] + [f"out={stem}"], env=env, cwd=ROOT, capture_output=True, text=True)
         text = r.stdout.replace(stem, name)
         note = ""
         if r.returncode or "NaN" in text:

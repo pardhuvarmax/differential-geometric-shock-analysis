@@ -15,6 +15,7 @@
 //   n, nj    cells along the wall (cyl: over 90 degrees) and away from it
 //   M        Mach number            th       wedge: ramp angle in degrees
 //   grid     wedge: 0 square cells, 1 rays from the leading edge, one family parallel to the shock
+//   shape    cyl: file with a front that the grid lines follow (data/reference/front_6.txt)
 //   off      position of the shock in its cell, 0 to 1 (cyl: grid shift in radial cells; wedge grid=1)
 //   cfl      Courant number (0.5)   it       largest number of steps      tol   density residual to stop at
 //   start    first-order steps at the beginning
@@ -667,14 +668,34 @@ int main(int c, char **v) {
         vector<D> r(nj + 1), q;
         for (int j = 0; j <= nj; j++)
             r[j] = 1 + (rm - 1) * (exp(2. * j / nj) - 1) / e2; // the grid of the bow-shock pilot
+        vector<D> front; // shape=FILE: range of angles and Chebyshev coefficients of a front for the grid to follow
+        if (o.count("shape")) {
+            FILE *fs = fopen(o["shape"].c_str(), "r");
+            for (D z; fs && fscanf(fs, "%lf", &z) == 1;)
+                front.push_back(z);
+            if (front.empty()) {
+                fprintf(stderr, "cannot read %s\n", o["shape"].c_str());
+                return 2;
+            }
+        }
+        auto radius = [&](D a) { // continued along its tangent in (angle, log radius) beyond the range
+            auto in = [&](D b) {
+                D v = 0;
+                for (size_t k = 1; k < front.size(); k++)
+                    v += front[k] * cos((k - 1) * acos(min(1., max(-1., b / front[0]))));
+                return 1 + v;
+            };
+            D e = front[0], t = 1e-3;
+            return a <= e ? in(a) : in(e) * exp((a - e) * log(in(e) / in(e - t)) / t);
+        };
         q = r;
         for (int j = 1; j < nj; j++)
             q[j] += off * (r[j + 1] - r[j]);
         for (int j = 0; j <= nj; j++)
             for (int i = 0; i <= n; i++) {
-                D a = M_PI / 2 * i / n;
-                S.x[S.nd(i, j)] = -q[j] * cos(a);
-                S.y[S.nd(i, j)] = i ? q[j] * sin(a) : 0;
+                D a = M_PI / 2 * i / n, z = front.empty() ? q[j] : 1 + (q[j] - 1) * (radius(a) - 1) / (radius(0) - 1);
+                S.x[S.nd(i, j)] = -z * cos(a);
+                S.y[S.nd(i, j)] = i ? z * sin(a) : 0;
             }
         S.metrics();
         S.inf = cons(1, M, 0, 1 / g);

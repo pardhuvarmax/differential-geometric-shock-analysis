@@ -70,6 +70,12 @@ def locate_mid(rho, r):
     return c[j] + (rho[j] - half) / (rho[j] - rho[j + 1]) * (c[j + 1] - c[j])
 
 
+def followed(x, y):
+    """whether the nodes of a polar grid keep their radius along the wall"""
+    r = np.hypot(x, y)
+    return np.ptp(r[len(r) // 2]) > 1e-9
+
+
 def points(x, y, rho, p=None, method="area", polar=True, amax=75.0):
     """shock points of a field, one per column; the angle from the front is limited to amax degrees"""
     r, d = columns(x, y, polar)
@@ -82,7 +88,9 @@ def points(x, y, rho, p=None, method="area", polar=True, amax=75.0):
     if method == "erf":
         return _points_erf(r, d, rho, p, use)
     f = locate_area if method == "area" else locate_mid
-    P = np.array([d[i] * f(rho[:, i], r) for i in np.nonzero(use)[0]])
+    R = np.hypot(x, y)
+    R = 0.5 * (R[:, 1:] + R[:, :-1]) if followed(x, y) else np.repeat(r[:, None], len(use), 1)
+    P = np.array([d[i] * f(rho[:, i], R[:, i]) for i in np.nonzero(use)[0]])
     return P[np.isfinite(P[:, 0])]
 
 
