@@ -23,6 +23,7 @@ figures tables:       ## figures and the printed tables in data/tables/
 	$(PY) python/rotated.py > data/tables/rotated.txt
 	$(PY) python/wedge.py > data/tables/wedge.txt
 	$(PY) python/cylinder.py > data/tables/cylinder.txt
+	$(PY) python/alignment.py > data/tables/alignment.txt
 
 reference:            ## recompute the shock-fitted reference flows (two minutes)
 	$(PY) python/reference.py

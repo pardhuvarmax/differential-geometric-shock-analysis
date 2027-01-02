@@ -11,6 +11,7 @@ import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "python"), os.path.join(ROOT, "scripts")]
 import shock
+from alignment import group
 from fields import load
 from locators import averaged, offsets
 from reference import Fitted, billig, oblique
@@ -105,6 +106,22 @@ def test_equal_area_locator_removes_the_scatter():
     _, mid = offsets(6, 24, 0, "mid")
     assert area[:, 2].std() < 0.05 * mid[:, 2].std()
     assert area[:, 2].mean() == pytest.approx(F.kappa0, rel=0.005)
+
+
+def test_grid_that_follows_the_shock():
+    for M in ("", "_M4", "_M10", "_M20"):
+        for r in ("muscl", "teno"):
+            polar, fit = (group(f"cyl_{r}_hlle_48{e}", M) for e in ("", "_fit"))
+            assert polar["front"] > 5 and fit["front"] < 1.2
+            assert abs(fit["nose"]) < 1.5 and abs(fit["nose"]) < abs(polar["nose"])
+
+
+def test_shock_does_not_copy_a_wrong_grid():
+    exact = Fitted(6).kappa0
+    for r in ("muscl", "teno"):
+        for M in (4, 10):  # noses that are 12% too flat and 7% too curved
+            wrong = 100 * (Fitted(M).kappa0 / exact - 1)
+            assert abs(group(f"cyl_{r}_hlle_48_w{M}")["nose"]) < 0.25 * abs(wrong)
 
 
 def test_every_run_has_a_log_and_a_field():
